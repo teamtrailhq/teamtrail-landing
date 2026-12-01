@@ -1,5 +1,5 @@
 import { type GuideRole, guideMarkup, mountScout } from '@teamtrail/scout-avatar/mount';
-import { initGhStars, initSiteNav } from '@teamtrail/site/browser';
+import { initGhStars, initNpmDownloads, initSiteNav } from '@teamtrail/site/browser';
 import { initCloudScene } from './cloudScene';
 import { initCmdCycle } from './cmdCycle';
 import { initCopy } from './copy';
@@ -42,6 +42,7 @@ for (const el of $$('[data-spec]')) {
 }
 
 void initGhStars();
+void initNpmDownloads();
 initReveal(reducedMotion);
 initScramble(reducedMotion);
 initCopy();

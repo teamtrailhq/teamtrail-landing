@@ -1,6 +1,6 @@
 // Loads every kind of page in a real Chrome, in both themes, and fails on any Content-Security-Policy
 // violation, console error, page error or failed request. It also uses what the policy could break: the theme
-// switch, the video, copy buttons, the docs "open in" links, the star count and the waitlist.
+// switch, the video, copy buttons, the docs "open in" links, the star count, the npm count and the waitlist.
 //   npm run build && npm run preview -- --port 4319   # sends vercel.json's headers
 //   BASE=http://localhost:4319 npm run verify:csp     # or BASE=<a Vercel preview URL>
 // The waitlist is submitted with the honeypot filled, so a real deployment answers ok and adds nobody.
@@ -84,6 +84,8 @@ async function checkHome(page, where) {
     });
   const stars = await page.waitForSelector('[data-gh-stars]:not([hidden])', { timeout: 8000 }).catch(() => null);
   if (!stars) note(where, 'the GitHub star count did not show (blocked, or GitHub rate-limited this IP)');
+  const npm = await page.waitForSelector('[data-npm-downloads]:not([hidden])', { timeout: 8000 }).catch(() => null);
+  if (!npm) note(where, 'the npm download count did not show (blocked, or npm did not answer)');
   await page.locator('[data-copy]').first().click();
   await page.waitForSelector('.toast.is-on');
 }
