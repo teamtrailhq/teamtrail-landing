@@ -126,7 +126,7 @@ The agent that builds the ticket must pass a flow it didn't write. A flow change
 
 **Not walked** (no `app` set, the app didn't start, no Playwright here): the criterion is graded on the agent's evidence as before, and the `user-flows` gate notes it. In `observe` (the default) the pass counts; in `enforce` it waits for you, with **Accept the pass…** or rework. [Repo readiness](#repo-readiness) says what's missing.
 
-**Set up once.** Install Playwright in the app's folder (`npm install --save-dev @playwright/test`) and a browser if this machine has no Chrome (`npx playwright install chromium`). Then tell Teamtrail how the app starts in **Settings → Verification → Run the app**, saved and approved in one step. Starting the app runs the work's own code with your environment, as checks do. Remote agents' work isn't walked yet.
+**Set up once.** Install Playwright in the app's folder (`npm install --save-dev @playwright/test`) and a browser if this machine has no Chrome (`npx playwright install chromium`). Then tell Teamtrail how the app starts in **Settings → Verification → Run the app**, saved and approved in one step. Starting the app runs the work's own code with your environment, as checks do. A [remote agent](/docs/remote-agents/)'s flows are walked where its work is, by the server's check runner: in [Teamtrail Cloud](/docs/cloud/), a fresh check sandbox starts the app and walks them with the same isolation as your checks, and sends back each result with its screenshot.
 
 ## Check guard
 
