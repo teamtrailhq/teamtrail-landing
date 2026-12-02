@@ -1,8 +1,10 @@
 # Teamtrail landing page
 
+Before changing copy, read [BRAND_VOICE.md](BRAND_VOICE.md).
+
 Static marketing site for [teamtrail.app](https://www.teamtrail.app): Vite + TypeScript, no framework. The pages share one stylesheet and one script:
 
-- `index.html`: Home, the story (trail, party, Scout, you) and what's coming.
+- `index.html`: Home: what Teamtrail is, the problem, how it works in four steps (plan, build in parallel, decide, verify), how it fits the agents you already use, why it exists, the FAQ and install.
 - `features/index.html`: everything that ships today, and the upcoming directions in detail.
 - `guides/index.html`: guides, with one card per guide in the public catalog (see [Guide cards](#guide-cards)); each card opens its details in a dialog (`src/guideDialog.ts`).
 - `cloud/index.html`: Teamtrail Cloud (early access): what it offers today and what's next, and its own waitlist. Its hero scene shows the team signed in and checks run on an agent's commit around Scout in his square frame, and the journey scene closes the laptop while the trail goes on and the phone answers what needs you (Scout mounted by `src/cloudScene.ts`).
