@@ -963,7 +963,7 @@
   --sk-fade-bottom: 6%;
 }
 .scene--proof .sk-stage {
-  height: 500px;
+  height: 600px;
 }
 .proof__done {
   top: 18px;
@@ -1094,6 +1094,82 @@
   text-overflow: ellipsis;
 }
 
+/* The screenshot Teamtrail took walking the user flow: it opens under the flow's row once the flow passes. */
+.proof__shot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-height: 84px;
+  padding: 4px 14px 10px 40px;
+  overflow: hidden;
+  transition:
+    max-height 0.5s var(--ease),
+    opacity 0.4s,
+    padding 0.5s var(--ease);
+}
+.sk-live .proof__shot:not(.is-on) {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+.proof__shot-frame {
+  width: 150px;
+  flex: none;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+}
+.proof__shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line-2);
+  font: 400 9px/1 var(--code);
+  color: var(--faint);
+}
+.proof__shot-bar i {
+  width: 4px;
+  height: 4px;
+  background: var(--line-2);
+}
+.proof__shot-bar span {
+  margin-left: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.proof__shot-page {
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px 8px;
+}
+.proof__shot-field {
+  font-size: 9px;
+  color: var(--faint);
+}
+.proof__shot-field b {
+  margin-left: 3px;
+  padding: 0 4px;
+  border: 1px solid var(--line-2);
+  font-weight: 500;
+  color: var(--text);
+}
+.proof__shot-big {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-hi);
+}
+.proof__shot-line {
+  width: 70%;
+  height: 4px;
+  background: var(--line-2);
+}
+.proof__shot-cap {
+  font: 400 11px/1.4 var(--code);
+  color: var(--ok);
+}
+
 /* Phones: the same scenes with fewer pieces. */
 @media (max-width: 560px) {
   .ny__list {
@@ -1112,6 +1188,9 @@
   .proof__card {
     left: 0;
     top: 132px;
+  }
+  .proof__shot {
+    padding-left: 14px;
   }
   .sk-check {
     grid-template-columns: 14px 76px minmax(0, 1fr) auto;
