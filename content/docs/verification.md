@@ -1,12 +1,13 @@
 # Verification and criteria
 
-Agents agree on what done means before they start, and every claim of done is checked against your repo's own checks, a review by an agent on another model or your sign-off. Gates make a pass earn it: the work can't change what its checks run or weaken the tests, a pass on retry doesn't count, rules from past mistakes apply to the files they cover, reviews go to another model, and the whole trail is verified together on your default branch once it's merged.
+Agents agree on what done means before they start, and every claim of done is checked against your repo's own checks, the app walked like a user, a review by an agent on another model or your sign-off. Gates make a pass earn it: the work can't change what its checks run or weaken the tests, a pass on retry doesn't count, rules from past mistakes apply to the files they cover, reviews go to another model, and the whole trail is verified together on your default branch once it's merged.
 
 On this page:
 
 - [Verification levels](#verification-levels) and [what happens on completion](#what-happens-on-completion)
 - [Done means verified](#done-means-verified): gaps that close themselves, and the few that are yours
 - [Gates: off, observe, enforce](#gates-off-observe-enforce)
+- [User flows](#user-flows): the app walked like a user
 - [Check guard](#check-guard), [flaky checks](#flaky-checks) and [diff rules](#diff-rules)
 - [Independent review](#independent-review)
 - [Trail verified together](#trail-verified-together)
@@ -95,10 +96,37 @@ A gate is a rule a pass has to meet before it counts. Each gate has a mode:
 | `flaky`              | `enforce` | A check that passed only on retry, with nothing changed.                                  |
 | `diff-rules`         | `enforce` | A change that touched a rule's files without passing its check or answering its question. |
 | `independent-review` | `observe` | A review by an agent on the same model as the work's author.                              |
+| `user-flows`         | `observe` | A criterion a user can see (`e2e`) that Teamtrail didn't walk in the running app.         |
 
 Set them in **Settings → This trail → Gates** (`?settings=gates`): one row per gate with **Off**, **Observe** and **Enforce**, and what it did lately, such as "Held 2 tickets in the last 14 days" or, in observe, "Would have held 3 tickets in the last 14 days". Expand a row to see those tickets; click one to open it on the map.
 
 The modes are stored in `gates` in [verification.json](/docs/verification-json/#gates). Changing a mode in Settings writes the file and approves it in one step, on the machine Teamtrail runs on only; anywhere else the page is read-only ("Set on the machine Teamtrail runs on."). A mode lowered in the file by hand (an agent's edit, a teammate's push) waits for your approval like a changed check command, and the approved mode holds meanwhile.
+
+## User flows
+
+Checks prove what the code does. A user flow proves what the user sees: Teamtrail starts your app and walks a criterion like a person would, with your project's own Playwright, and keeps its own screenshot.
+
+**Written before the work.** When an agent charts a ticket whose result a user can see, it gives that criterion kind `e2e` and a flow of plain steps: open a page, click, type, press a key, then see a text or be at a path. You confirm the flow with the criteria, in the Full ticket or with [Approve the plan](/docs/hands-off/#approve-the-plan), where its steps show under the criterion:
+
+```
+- AC-2 (e2e) Searching "v2" shows the 2.0 release
+  > goto "/changelog"
+  > fill "Search" "v2"
+  > press "Enter"
+  > expect-text "Release 2.0"
+```
+
+The agent that builds the ticket must pass a flow it didn't write. A flow changed after you confirmed it needs your confirmation again, so it can't be bent to fit the work.
+
+**Walked after the checks pass.** Teamtrail starts the app as [`app` in verification.json](/docs/verification-json/#app) says, on a free port in the ticket's worktree, waits until it answers, and walks each confirmed flow. It writes the browser test itself from the steps (no agent-written code runs, and your own Playwright config is never used), then stops the app.
+
+- A flow that passes proves its criterion: **AC-2 ✓ walked by Teamtrail**, with the screenshot Teamtrail took. The agent gives no evidence for it.
+- A flow that fails sends the work back, naming the step: "user flow failed at step 4: getByText('Release 2.0') · element(s) not found".
+- The attempt shows each walk under **Show screenshot**.
+
+**Not walked** (no `app` set, the app didn't start, no Playwright here): the criterion is graded on the agent's evidence as before, and the `user-flows` gate notes it. In `observe` (the default) the pass counts; in `enforce` it waits for you, with **Accept the pass…** or rework. [Repo readiness](#repo-readiness) says what's missing.
+
+**Set up once.** Install Playwright in the app's folder (`npm install --save-dev @playwright/test`) and a browser if this machine has no Chrome (`npx playwright install chromium`). Then tell Teamtrail how the app starts in **Settings → Verification → Run the app**, saved and approved in one step. Starting the app runs the work's own code with your environment, as checks do. Remote agents' work isn't walked yet.
 
 ## Check guard
 
@@ -199,6 +227,7 @@ Before agents build on a trail, Teamtrail runs your approved checks once on the 
 
 - **What blocks:** no checks, or checks nobody approved here; a check that can't run as written; a program the checks start that isn't on their `PATH`.
 - **What may make a check fail:** a toolchain missing or outside the version the repo pins (`.nvmrc`, `engines`, `.python-version`, `go.mod`, `rust-toolchain.toml` …), dependencies not installed, no browser for tests that drive one, a service the tests connect to that isn't reachable on 127.0.0.1, a variable the tests read that checks don't get (names only, never values; see `TEAMTRAIL_CHECK_ENV`), a check in another package's folder, a package no check runs.
+- **User flows:** criteria have flows but no `app` says how to start the app, or Playwright or a browser isn't there, with the commands to run.
 - **Worth knowing:** a package whose tests are checked but whose `lint` or `typecheck` no check runs. Tests catch what the code does; lint and types catch what it permits, on every change. The fix adds that package's own commands as checks. A check whose command lints or type-checks (`tsc`, `ruff`, `cargo clippy`, `go vet`, or an all-in-one `npm run check`) covers it.
 - **Fixes in one click** are only approvals of what's shown: add the suggested checks with their folders, run a check in the folder its command belongs to, or add the lockfile's frozen install as a [setup step](/docs/verification-json/#setup). Each is written to `verification.json` and approved on this machine in the same step. Teamtrail never installs, starts or sets anything on your machine; for those, the screen gives the commands to run yourself. **Check again** reads and probes afresh.
 - **Probes** run on this machine only: programs are found on the checks' `PATH` without running them; a version is read with `<program> --version` only for a binary outside the repo, never a version manager's shim; services get a TCP connect to 127.0.0.1.

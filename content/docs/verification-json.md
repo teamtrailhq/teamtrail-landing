@@ -41,6 +41,7 @@ Without this file, nothing is verified. Teamtrail writes to it when you set the 
 | `gates`           | object                            | see below             | The mode of each verification gate: `off`, `observe` or `enforce`.                                                                                                                                                          |
 | `rules`           | array                             | `[]`                  | Diff rules: a check or a question for changes that touch certain files (below).                                                                                                                                             |
 | `setup`           | object                            | none                  | Named installs Teamtrail runs before the checks in the worktrees it prepares (below).                                                                                                                                       |
+| `app`             | object                            | none                  | How Teamtrail starts the app to walk [user flows](/docs/verification/#user-flows) (below).                                                                                                                                  |
 
 ### A check
 
@@ -103,6 +104,25 @@ Steps run in the order written, are approved with the checks (the approval shows
 
 When a step fails, checks on main say **Checks on main couldn't run on this machine** and hold nothing; a ticket's agent is told to install in its worktree itself. Install output is logged next to the checks' and is never a check result.
 
+### app
+
+How Teamtrail starts your app to walk [user flows](/docs/verification/#user-flows), after a ticket's checks pass.
+
+```json
+"app": { "start": ["npm", "run", "dev", "--", "--port", "{port}"], "cwd": "apps/web", "readyUrl": "http://127.0.0.1:{port}/" }
+```
+
+| Key               | Type             | Default   |                                                                                             |
+| ----------------- | ---------------- | --------- | ------------------------------------------------------------------------------------------- |
+| `start`           | string array     | required  | The start command as argv. A shell string is an error.                                      |
+| `cwd`             | path             | repo root | Where it runs, relative to the repo root. It must stay inside the repo.                     |
+| `readyUrl`        | URL              | required  | Where it answers once ready: http on `127.0.0.1` or `localhost`. Flows' paths are under it. |
+| `readyTimeoutSec` | positive integer | `60`      | How long Teamtrail waits for it to answer.                                                  |
+| `flowTimeoutSec`  | positive integer | `300`     | Time limit for walking all of one completion's flows.                                       |
+| `guards`          | globs            | none      | More files the start depends on, for the [check guard](/docs/verification/#check-guard).    |
+
+`{port}` is a free port Teamtrail picks for each run, also passed as `PORT`, so tickets in parallel worktrees don't collide. The app gets the same environment as checks. It is approved with the checks, and the approval shows it like a check. The check guard reads what `start` runs, so work that rewires the dev server to fake a page is held. **Settings → Verification → Run the app** writes this key and approves it in one step. A Teamtrail older than 0.81 rejects a file with `app`, as it did `setup`: upgrade every machine that reads this repo.
+
 ### noChanges
 
 | Key     | Default                                 |                                                                                                                                   |
@@ -118,6 +138,7 @@ When a step fails, checks on main say **Checks on main couldn't run on this mach
 | `flaky`              | `"enforce"` | A check that passed only on retry, with the same command, commit and uncommitted changes.     |
 | `diff-rules`         | `"enforce"` | A completion that touched a rule's files without passing its check or answering its question. |
 | `independent-review` | `"observe"` | A review by an agent on the same model as the work's author.                                  |
+| `user-flows`         | `"observe"` | A criterion a user can see (`e2e`) that Teamtrail didn't walk in the running app.             |
 
 Each is `"off"`, `"observe"` (record what it would hold, let the work through) or `"enforce"` (hold it for you). **Settings → This trail → Gates** writes this key and approves it in one step, on the machine Teamtrail runs on. A mode lowered in the file by hand waits for your approval, like a changed check command. See [Gates](/docs/verification/#gates-off-observe-enforce).
 
