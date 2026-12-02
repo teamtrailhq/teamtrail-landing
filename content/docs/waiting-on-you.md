@@ -53,6 +53,7 @@ Verification adds work to the list when a pass hasn't earned it yet. Each item s
 - **Same-model review:** with the `independent-review` gate enforced, "Review #12 waits for an agent on another model than claude-opus-5-5". See [Independent review](/docs/verification/#independent-review).
 - **Trail verified together:** "Trail checks fail on main after merging #2, #3", with **Add a fix ticket** and **Run again** on the destination flag. See [Trail verified together](/docs/verification/#trail-verified-together).
 - **Came back:** "#7 was verified, then reverted: add a rule?" opens the diff rules editor filled in. See [What came back](/docs/verification/#what-came-back).
+- **Keeps coming up:** "Review sent back 3 tickets in src/sync/**: add a rule?" opens the diff rules editor filled in, too.
 
 Gates in `observe` add nothing here; they only record what they would have held. See [Gates](/docs/verification/#gates-off-observe-enforce).
 

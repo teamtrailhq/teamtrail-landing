@@ -29,6 +29,8 @@ When verified work changes files one of your earlier decisions covers, a `preced
 
 The **Logbook** (a tab in the Lookout's header) has a **By area** view. It groups decisions by the folder they're about, or by risk category when they cover no files, with the most cited first: the decisions later ones lean on most. Each decision shows who made the call, by name.
 
+A decision about a folder offers **Make it a rule…**. It opens the [diff rules](/docs/verification/#diff-rules) editor filled in with that folder and the decision as the reason, so the next change there gets a check or a question before review, instead of relying on someone remembering it. Nothing is saved until you save the rule.
+
 ## Across projects
 
 In **Settings → Projects**, **Share decisions** offers a project's decisions to your other [projects](/docs/all-projects/#sharing-decisions). They come back only as `suggested`, through `find_precedent` with `allProjects`: another repo's call never answers a question here. It's off by default, and the setting lives in your config folder, never in a repo.

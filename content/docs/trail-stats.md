@@ -36,6 +36,7 @@ How each model, agent and vendor does on your own tickets, measured from the che
 | Cost per verified   | The group's spend over its verified tickets. Each session's spend is split evenly over the tickets it submitted.                                                                                                        |
 | Review findings     | Errors and warnings reviewers raised on the group's work.                                                                                                                                                               |
 | Came back           | Count and rate of tickets verified and later reopened, or reverted on the default branch. **By type** splits it by ticket type; **Came back** shows it per check that passed, to find checks that let bad work through. |
+| Criteria by a check | How much of verified work's acceptance criteria a passing check proved, rather than the agent's word (a named test, a command, a screenshot, a note). The whole scorecard's share is shown above the groups.            |
 
 A ticket counts for whoever made its first completion, with the model that session ran on. Each ticket that came back offers to add a [diff rule](/docs/verification/#diff-rules) from it; see [What came back](/docs/verification/#what-came-back). Groups under 10 tickets show as **too few** and are never compared. **Copy as Markdown** puts the scorecard on your clipboard, to share with your team.
 

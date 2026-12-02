@@ -112,6 +112,8 @@ A check proves something only if the work didn't change the check. The check gua
 
 It also looks for weakened tests: deleted test files, removed or commented-out tests, and added `.skip`, `xit`, `it.todo`, `@pytest.mark.skip`, `t.Skip(`, `#[ignore]`, `@Disabled`, xUnit's `Skip =`, `[Ignore]`, `markTestSkipped`, `XCTSkip`, `@tag :skip`, Dart's `skip:` or `.only`. These are counted net, in files that existed before the work, so new, renamed or edited tests are fine.
 
+And it looks for linters and type checkers told to look away: added `eslint-disable`, `biome-ignore`, `@ts-ignore`, `@ts-expect-error`, `# noqa`, `# type: ignore`, `# pylint: disable`, `//nolint`, Rust's `#[allow(…)]`, `@SuppressWarnings`, `#pragma warning disable`, `@phpstan-ignore`, `# rubocop:disable`, `// swiftlint:disable`, Dart's `// ignore:` and the coverage tools' ignore comments. These are counted net per file, new files included: "2 suppressions added in src/cart.ts (eslint-disable-next-line, @ts-ignore)". A suppression that only moved is fine.
+
 **Enforce.** The ticket waits for you, with what changed: "Checks passed, but the work changed what they run: package.json scripts.test changed". Choose **Accept the pass…** if the change was intended, or **Send to rework**, and the agent is told what to undo. Until you accept, the [proof](#verified-by-teamtrail) has a gap; after, it says "Changed what its checks run (accepted by …)".
 
 **Observe.** The pass counts, and what changed is shown to the reviewer and on the proof.
@@ -197,6 +199,7 @@ Before agents build on a trail, Teamtrail runs your approved checks once on the 
 
 - **What blocks:** no checks, or checks nobody approved here; a check that can't run as written; a program the checks start that isn't on their `PATH`.
 - **What may make a check fail:** a toolchain missing or outside the version the repo pins (`.nvmrc`, `engines`, `.python-version`, `go.mod`, `rust-toolchain.toml` …), dependencies not installed, no browser for tests that drive one, a service the tests connect to that isn't reachable on 127.0.0.1, a variable the tests read that checks don't get (names only, never values; see `TEAMTRAIL_CHECK_ENV`), a check in another package's folder, a package no check runs.
+- **Worth knowing:** a package whose tests are checked but whose `lint` or `typecheck` no check runs. Tests catch what the code does; lint and types catch what it permits, on every change. The fix adds that package's own commands as checks. A check whose command lints or type-checks (`tsc`, `ruff`, `cargo clippy`, `go vet`, or an all-in-one `npm run check`) covers it.
 - **Fixes in one click** are only approvals of what's shown: add the suggested checks with their folders, run a check in the folder its command belongs to, or add the lockfile's frozen install as a [setup step](/docs/verification-json/#setup). Each is written to `verification.json` and approved on this machine in the same step. Teamtrail never installs, starts or sets anything on your machine; for those, the screen gives the commands to run yourself. **Check again** reads and probes afresh.
 - **Probes** run on this machine only: programs are found on the checks' `PATH` without running them; a version is read with `<program> --version` only for a binary outside the repo, never a version manager's shim; services get a TCP connect to 127.0.0.1.
 
@@ -225,6 +228,8 @@ The trail's proof lists every ticket's proof and the combined run: `teamtrail pr
 A ticket came back when its work was verified and later reopened (read from the journal) or reverted on the default branch (a `This reverts commit` commit, including merge commits and squashed or merged pull requests).
 
 The [scorecard](/docs/trail-stats/#scorecard) gives every row a came-back count and rate, with a **By type** view and a **Came back** view per check that passed, so you can see which checks let bad work through. Each ticket that came back is also an item in [Waiting on you](/docs/waiting-on-you/) ("#7 was verified, then reverted: add a rule?", chip **Came back**), which opens the [Diff rules](#diff-rules) editor filled in with the changed folders and the reason.
+
+**What keeps coming up in review** gets the same offer earlier: when review sends work back (a FAIL, from a reviewer agent or from you) on three or more tickets in one folder within 30 days, and no diff rule covers that folder yet, [Waiting on you](/docs/waiting-on-you/) shows "Review sent back 3 tickets in src/sync/**: add a rule?" (chip **Keeps coming up**), with the tickets and what the reviews said, and opens the editor filled in. Set it aside and the next FAIL there brings it back. A decision in the [Logbook](/docs/decision-memory/#by-area) about a folder offers **Make it a rule…** the same way.
 
 ## Verified by Teamtrail
 
@@ -292,12 +297,13 @@ You confirm a ticket's criteria in its **Full ticket**, from its row in Hands-of
 
 When completing, the agent gives evidence for each criterion:
 
-| Evidence        | Means                                                       |
-| --------------- | ----------------------------------------------------------- |
-| `check:<name>`  | A check from `verification.json` that passed.               |
-| `test:<name>`   | A named test.                                               |
-| `command:<cmd>` | A command that was run.                                     |
-| `pr`            | The pull request.                                           |
-| `manual`        | Only you can confirm it: it comes to your list to sign off. |
+| Evidence            | Means                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| `check:<name>`      | A check from `verification.json` that passed.               |
+| `test:<name>`       | A named test.                                               |
+| `command:<cmd>`     | A command that was run.                                     |
+| `pr`                | The pull request.                                           |
+| `screenshot:<path>` | An image in the repo (PNG, JPEG, WebP or GIF, up to 4 MB).  |
+| `manual`            | Only you can confirm it: it comes to your list to sign off. |
 
-A criterion without evidence, or whose check failed, sends the work back with the reason. Criteria are stored in `criteria/<trail>.md`.
+Only `check:` is verified; the rest are recorded as the agent's word. A screenshot is copied when the work is submitted and shown in the ticket's attempt with **Show screenshot**, so you can look at UI work without checking out the branch. It must be a real file inside the repo, not reached through a symbolic link, and an image by its contents (never SVG). Remote agents' screenshots aren't kept, because their files aren't on this machine. A criterion without evidence, or whose check failed, sends the work back with the reason. Criteria are stored in `criteria/<trail>.md`.
