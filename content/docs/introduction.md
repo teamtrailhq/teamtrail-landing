@@ -5,9 +5,11 @@ description: How Teamtrail works: your agents map and do big work, you make the 
 
 # Introduction
 
-Teamtrail gives you verified work from AI coding agents: it breaks big work into decisions, sends you only the calls that are yours, and counts nothing as done until it's verified, by your checks (run by Teamtrail, never the agent's word), a second agent's review and a signed proof for every finished ticket. It runs on your machine, alongside Claude Code, Codex or any MCP agent: you describe a trail, your agents map and do the work, and you make the calls that matter.
+Teamtrail gives you verified work from AI coding agents: it breaks big work into decisions, sends you only the calls that are yours, and counts nothing as done until it's verified, by your checks (run by Teamtrail, never the agent's word), your app walked like a user, a second agent's review and a signed proof for every finished ticket. It runs on your machine, alongside Claude Code, Codex or any MCP agent: you describe a trail, your agents map and do the work, and you make the calls that matter.
 
 ## How it works
+
+Prefer a picture? See [how Teamtrail works on one page](https://claude.ai/artifact/4qqWGFL9Ecf2w2EcmJyzkX): a simple view, and a detailed one where every part says what it is on hover.
 
 1. You describe a trail, usually from your agent's chat with `/scout new "<idea>"`.
 2. The agent frames it with you, studies the repo, and charts a **trail map**: a set of decision tickets wired with blocking edges.
