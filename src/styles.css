@@ -1703,6 +1703,27 @@ code {
   color: var(--dim);
 }
 
+/* Home's problem: a heading and one paragraph, nothing under them. */
+.problem .head {
+  margin-bottom: 0;
+}
+
+/* Home's founder note: plain text in one narrow column, no frame. */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 680px;
+}
+.story h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: 6px;
+}
+.story p {
+  font-size: var(--fs-lede);
+  color: var(--dim);
+}
+
 /* ---------- faq ---------- */
 
 .faq {

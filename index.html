@@ -7,14 +7,14 @@
     <title>Teamtrail: hand big work to AI coding agents like Claude Code and Codex, and stay the one who decides</title>
     <meta
       name="description"
-      content="Hand agents the big work and stay the one who decides. Teamtrail turns an idea into a trail of tickets your agents take on side by side, asks you only what needs you, and proves every ticket done before it reaches you: checks the work can't change, the app walked like a user, a review by another model, a signed proof. Works with Claude Code, Codex or any MCP agent. Free, and runs on your machine."
+      content="Teamtrail coordinates AI coding agents like Claude Code and Codex on one project. It splits big work into tickets they take in parallel, brings their questions to you in one list, and runs your checks itself before a ticket counts as done. Free, runs on your machine, works with any MCP agent."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Teamtrail" />
     <meta property="og:title" content="Teamtrail: hand agents the big work, stay the one who decides" />
     <meta
       property="og:description"
-      content="Agents take the big work side by side. You answer only what needs you, and every ticket is proven done: checked, walked like a user, reviewed and signed. For Claude Code, Codex and any MCP agent, on your machine."
+      content="Run several coding agents on one project without losing track. Tickets they take in parallel, one list for their questions, and checks Teamtrail runs itself before anything counts as done. For Claude Code, Codex and any MCP agent, on your machine."
     />
     <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:image" content="%SITE_URL%/media/brand/og-image-1200x630.png" />
@@ -63,8 +63,9 @@
             <span class="line">Stay the one who decides.</span>
           </h1>
           <p class="hero__lede">
-            <span class="mark">Teamtrail</span> turns an idea into a trail of tickets your agents take on side by side,
-            asks you only what needs you, and proves every ticket done before it reaches you.
+            <span class="mark">Teamtrail</span> splits big work into tickets your agents take in parallel, brings their
+            questions to you in one list, and doesn't count a ticket as done until your checks pass. It runs on your
+            machine.
           </p>
           <div class="hero__actions" id="install">
             <!-- @include cmd -->
@@ -92,48 +93,70 @@
         </figure>
       </div>
 
+      <!-- PROBLEM -->
+      <section class="section section--flush section--padded-top problem" id="problem" aria-labelledby="problem-title">
+        <div class="wrap">
+          <header class="head reveal">
+            <div class="head__title">
+              <h2 id="problem-title">Running agents is easy. Keeping track of them isn't.</h2>
+            </div>
+            <p>
+              A terminal per agent, two of them editing the same file, a question that sat unanswered for an hour, and a
+              “done” that never ran the tests. The more agents you run, the more of your day goes to managing them.
+            </p>
+          </header>
+        </div>
+      </section>
+
       <!-- HOW -->
-      <section class="section section--flush section--padded-top" id="how" aria-labelledby="how-title">
+      <section class="section" id="how" aria-labelledby="how-title">
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">How it works</span>
               <h2 id="how-title">One map, many agents.</h2>
             </div>
-            <p>For work that runs for days. You step in only at the junctions.</p>
+            <p>
+              Start your agents as usual. They connect over MCP, take tickets from a shared map and come to you when
+              they need a decision.
+            </p>
           </header>
           <div class="themes">
             <article class="theme reveal">
-              <!-- @include scene-needs -->
-              <span class="kicker">Hands-off by default</span>
-              <h3>Only what needs you</h3>
-              <p>
-                One short list, most urgent first, answered in place. Risky calls are yours by rule, and new work waits
-                while reviews pile up.
-              </p>
-              <a class="read" href="/docs/hands-off/">Read more <span class="arrow" aria-hidden="true">→</span></a>
-            </article>
-            <article class="theme reveal">
               <!-- @include scene-chart -->
-              <span class="kicker">Chart the trail</span>
-              <h3>Big work, mapped as decisions</h3>
+              <span class="kicker">1 · Plan</span>
+              <h3>Turn an idea into a plan</h3>
               <p>
-                Describe the destination. An agent studies your code, you approve its plan in one step, and the work
-                becomes a map of tickets.
+                Describe what you want. An agent reads the code, writes a brief and charts tickets with acceptance
+                criteria. You approve it all in one step.
               </p>
               <a class="read" href="/docs/trails-and-tickets/"
-                >Read more <span class="arrow" aria-hidden="true">→</span></a
+                >Trails and tickets <span class="arrow" aria-hidden="true">→</span></a
               >
             </article>
             <article class="theme reveal">
               <!-- @include scene-parallel -->
-              <span class="kicker">Agents work in parallel</span>
-              <h3>Each on the right stretch</h3>
+              <span class="kicker">2 · Build in parallel</span>
+              <h3>Agents work side by side</h3>
               <p>
-                Agents take whatever is ready, each in its own worktree, matched to its model. You hear before two touch
-                the same files.
+                Each agent claims the next ready ticket, in its own worktree if you like. Overlapping files are flagged
+                before they become merge conflicts.
               </p>
-              <a class="read" href="/docs/parallel-work/">Read more <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="read" href="/docs/parallel-work/"
+                >Parallel work <span class="arrow" aria-hidden="true">→</span></a
+              >
+            </article>
+            <article class="theme reveal">
+              <!-- @include scene-needs -->
+              <span class="kicker">3 · Decide</span>
+              <h3>One inbox for every agent</h3>
+              <p>
+                Agents' questions land in one list, most urgent first, and you answer in place. Schema, auth and billing
+                calls are yours by default.
+              </p>
+              <a class="read" href="/docs/hands-off/"
+                >Answering agents <span class="arrow" aria-hidden="true">→</span></a
+              >
             </article>
           </div>
         </div>
@@ -143,21 +166,22 @@
       <section class="section" id="verified" aria-labelledby="verified-title">
         <div class="wrap split">
           <div class="split__copy reveal">
-            <span class="eyebrow">Verified, not claimed</span>
+            <span class="eyebrow">4 · Verify</span>
             <h2 id="verified-title">Done means proven.</h2>
             <p>
-              You agree on done before work starts. <span class="mark">Teamtrail</span> runs your checks itself, walks
-              the app like a user, sends gaps back to agents, and signs a proof for every finished ticket.
+              An agent saying it's finished isn't evidence. Criteria are agreed before work starts, and when an agent
+              submits, <span class="mark">Teamtrail</span> runs your approved checks itself. Failures go back with the
+              output; passes get a signed proof.
             </p>
             <ul class="gates" role="list">
-              <li>Walked in the running app, like a user</li>
-              <li>Checks the work can't change</li>
-              <li>The whole trail verified together on main</li>
-              <li>Reviews by a different model</li>
-              <li>Rules from past mistakes</li>
-              <li>Flaky checks caught</li>
-              <li>What came back after “verified”, measured</li>
-              <li>A signed proof anyone can check</li>
+              <li>Tests, types and lint, run by Teamtrail</li>
+              <li>User flows walked in the running app</li>
+              <li>No pass if the work edited its checks or skipped tests</li>
+              <li>Review by an agent on a different model</li>
+              <li>Passes that needed a retry, held for you</li>
+              <li>Extra rules for files that bit you before</li>
+              <li>The whole trail run again on main after merge</li>
+              <li>A signed proof anyone can verify</li>
             </ul>
             <div>
               <a class="btn" href="/docs/verification/"
@@ -169,36 +193,63 @@
         </div>
       </section>
 
-      <!-- TRUST -->
+      <!-- WORKFLOW -->
       <section class="section" id="trust" aria-labelledby="trust-title">
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Local-first and safe</span>
-              <h2 id="trust-title">Your map, your machine, your agents.</h2>
+              <h2 id="trust-title">Works with the agents you already use.</h2>
             </div>
-            <p><a href="/docs/security/">What only you approve</a>, and what it protects against.</p>
+            <p>
+              <span class="mark">Teamtrail</span> isn't a coding agent, and on your machine it never starts one. It's
+              the plan, the checks and the inbox around the agents you already run.
+            </p>
           </header>
           <ul class="facts reveal" role="list">
             <li>
-              <h3>No account</h3>
-              <p>Runs on your computer. Trails are files in your repo, or issues in GitHub or Linear.</p>
-            </li>
-            <li>
-              <h3>Any agent</h3>
+              <h3>Claude Code, Codex, any MCP agent</h3>
               <p>
-                Claude Code, Codex and any agent that speaks MCP, with <a href="/guides/">guides</a> for the hard parts.
+                One <code>connect</code> command sets up Claude Code or Codex and adds <code>/scout</code>. Agents on
+                other machines can <a href="/docs/remote-agents/">connect over HTTP</a>.
               </p>
             </li>
             <li>
-              <h3>Never on your behalf</h3>
-              <p>It never answers or approves for you, and never starts agents on your machine.</p>
+              <h3>No account, no server</h3>
+              <p>
+                Trails are Markdown files in your repo, or issues in <a href="/docs/trackers/">GitHub or Linear</a>. The
+                Lookout is a web page served from your machine.
+              </p>
             </li>
             <li>
-              <h3>Approved here</h3>
-              <p>Check commands and settings count only once you approve them on your machine.</p>
+              <h3>Your git stays yours</h3>
+              <p>It can prepare a worktree and branch per ticket. It never merges, pushes or deletes them.</p>
+            </li>
+            <li>
+              <h3>Never on your behalf</h3>
+              <p>
+                It never answers or approves for you, and check commands run only once you've approved them.
+                <a href="/docs/security/">Security</a>
+              </p>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section class="section" id="story" aria-labelledby="story-title">
+        <div class="wrap">
+          <div class="story reveal">
+            <h2 id="story-title">It started with too many terminals.</h2>
+            <p>
+              I was working with several coding agents at once and kept switching between terminals to see what each one
+              was doing.
+            </p>
+            <p>
+              So I built a little map: one place to see what every agent was working on, how the tasks depended on each
+              other, and where I needed to step in.
+            </p>
+            <p>It made my own work easier, so I kept building. That little map became Teamtrail.</p>
+          </div>
         </div>
       </section>
 
@@ -206,7 +257,6 @@
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="wrap faq">
           <div class="faq__head reveal">
-            <span class="eyebrow">Questions</span>
             <h2 id="faq-title">Questions, answered.</h2>
           </div>
           <div class="faq__list reveal">
@@ -215,15 +265,16 @@
                 <span class="q">What is <span class="mark">Teamtrail</span>?</span>
               </summary>
               <div>
-                A local trail map for big work done by many AI coding agents. It breaks the work into tickets, sends you
-                only the calls that are yours, and counts nothing as done until it's verified.
+                A local tool for running several AI coding agents on one project. It breaks the work into tickets, sends
+                you only the decisions that are yours, and counts nothing as done until it's verified.
               </div>
             </details>
             <details>
               <summary><span class="q">How do I know the work is really done?</span></summary>
               <div>
-                Every point of done needs proof: checks <span class="mark">Teamtrail</span> runs itself, a review by an
-                agent on another model, or your sign-off. See <a href="/docs/verification/">Verification</a>.
+                Every acceptance criterion needs evidence: checks <span class="mark">Teamtrail</span> runs itself, a
+                review by an agent on another model, or your sign-off. See
+                <a href="/docs/verification/">Verification</a>.
               </div>
             </details>
             <details>
@@ -268,12 +319,13 @@
       <!-- FINAL -->
       <section class="final" aria-labelledby="final-title">
         <div class="wrap final__inner reveal">
-          <h2 id="final-title">Ready to hit the trail?</h2>
+          <h2 id="final-title">Try it on your own repo.</h2>
           <p>
-            One command in your project folder. The Lookout opens in your browser and
-            <span class="mark">Scout</span> walks you through the rest.
+            Run it in your project folder (Node.js 20 or newer). The Lookout opens in your browser and
+            <span class="mark">Scout</span> walks you through connecting an agent.
           </p>
           <!-- @include cmd -->
+          <a class="read" href="/docs/install/">Install guide <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </section>
     </main>

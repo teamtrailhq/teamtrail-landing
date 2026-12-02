@@ -3,7 +3,7 @@
 const GITHUB = 'https://github.com/teamtrailhq/teamtrail';
 const NPM = 'https://www.npmjs.com/package/teamtrail';
 const DESCRIPTION =
-  "The control layer for AI coding agents. Claude Code, Codex or any MCP agent breaks big work into decision tickets; Teamtrail sends you only the calls that are yours, records every decision, and won't let an agent call anything done without evidence. Runs on your machine.";
+  'Coordinates AI coding agents on one project. Claude Code, Codex or any MCP agent take tickets in parallel from a shared plan; Teamtrail brings their questions to you in one list, records every decision, and runs your checks itself before a ticket counts as done. Runs on your machine.';
 
 const strip = (html) =>
   html
