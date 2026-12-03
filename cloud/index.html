@@ -4,17 +4,20 @@
     <!-- @include theme-head -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teamtrail Cloud: verified agent work, always on, for you and your team</title>
+    <title>Teamtrail Cloud: hosted Teamtrail for your team, with coding agents that run in sandboxes</title>
     <meta
       name="description"
-      content="Teamtrail Cloud: your Lookout, hosted, and your agents running in sandboxes on your own API keys. Your team signs in with GitHub and shares the same trails and decisions from any browser; every ticket comes back as a pull request, checked on its commit. In early access."
+      content="Teamtrail Cloud hosts Teamtrail for you and your team: sign in with GitHub and share the same trails and decisions from any browser. Switch it on and it also runs Claude Code or Codex in sandboxes on your own API keys, checking each pull request on the commit the agent pushed. In early access."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Teamtrail" />
-    <meta property="og:title" content="Teamtrail Cloud: verified agent work, always on, for you and your team" />
+    <meta
+      property="og:title"
+      content="Teamtrail Cloud: hosted Teamtrail for your team, with coding agents that run in sandboxes"
+    />
     <meta
       property="og:description"
-      content="Your Lookout and your agents in the cloud, every finished ticket checked on its commit. For you and your team. In early access."
+      content="Hosted Teamtrail for you and your team, with coding agents that can run in sandboxes and every finished ticket checked on its commit. In early access."
     />
     <meta property="og:url" content="%SITE_URL%/cloud/" />
     <meta property="og:image" content="%SITE_URL%/media/brand/og-image-1200x630.png" />
@@ -58,13 +61,14 @@
           <!-- @include scene-cloud-hero -->
           <span class="hero__badge" data-scramble>Teamtrail Cloud</span>
           <h1 id="page-title">
-            Your Lookout, <br />
-            always on.
+            Teamtrail, hosted <br />
+            for you and your team.
           </h1>
           <p class="hero__lede">
-            Your Lookout, hosted. Your team signs in with GitHub and shares the same trails and decisions from any
-            browser, with nothing running on your laptop. When an agent finishes, Cloud runs your approved checks on its
-            commit.
+            <span class="mark">Teamtrail Cloud</span> keeps the Lookout at its own address, so your team signs in with
+            GitHub and follows the same trails and decisions from any browser. Switch agents on for a trail and Cloud
+            also runs Claude Code or Codex on its ready tickets, each run in its own sandbox. When an agent finishes,
+            Cloud runs your approved checks on the commit it pushed.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#waitlist"
@@ -87,8 +91,8 @@
               <h2 id="s-away">Close the laptop. The trail stays open.</h2>
             </div>
             <p>
-              On your machine, the Lookout goes when the lid closes. In Cloud it stays up at its own address, ready on
-              whatever you sign in from.
+              On your machine, the Lookout stops when the lid closes. In Cloud it stays up, and the agents you've
+              switched on keep working.
             </p>
           </header>
           <!-- Scene: the trail goes on while the laptop is closed (src/scenes/cloudAwayScene.ts). The markup is the still
@@ -167,13 +171,13 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">What it solves</span>
-              <h2 id="s-how">The Lookout stops belonging to one laptop.</h2>
+              <h2 id="s-how">What changes when it's hosted.</h2>
             </div>
           </header>
           <ul class="trio reveal" role="list">
             <li>
               <span class="n">01</span>
-              <h3>It's there when you aren't at your desk</h3>
+              <h3>Reachable from anywhere</h3>
               <p>
                 Locally, other devices pair with your machine. Cloud keeps the Lookout at one address you can open
                 anywhere.
@@ -181,13 +185,15 @@
             </li>
             <li>
               <span class="n">02</span>
-              <h3>Your team walks the same trail</h3>
+              <h3>Shared with your team</h3>
               <p>Invite teammates by GitHub login; everyone sees the same trails, decisions and evidence.</p>
             </li>
             <li>
               <span class="n">03</span>
-              <h3>The big calls don't wait for one person</h3>
-              <p>Owners choose who else may make high-risk calls. The engine refuses anyone else.</p>
+              <h3>High-risk decisions, delegated</h3>
+              <p>
+                Owners choose who else may make high-risk decisions, and the workspace refuses them from anyone else.
+              </p>
             </li>
           </ul>
         </div>
@@ -201,7 +207,7 @@
               <span class="eyebrow"
                 ><span>Two ways to run <span class="mark">Teamtrail</span></span></span
               >
-              <h2 id="s-modes">Same <span class="mark">Scout</span>. Your machine, or ours.</h2>
+              <h2 id="s-modes">Run it yourself, or let us host it.</h2>
             </div>
             <p>Both run the same engine and keep trails in the same plain-file format.</p>
           </header>
@@ -223,7 +229,7 @@
               <ul role="list">
                 <li>Hosted for you, always on, with Sign in with GitHub</li>
                 <li>A workspace at its own address, with its own engine</li>
-                <li>Your agents run there too, on your own API keys</li>
+                <li>Agents can run there too, on your own API keys</li>
                 <li>Teammates by GitHub login, as owner, member or viewer</li>
                 <li>You choose who may make high-risk calls</li>
                 <li>Backed up daily; export everything anytime</li>
@@ -258,35 +264,41 @@
               <p>Owners pick which repositories agents may work in. Each run gets a short-lived token for one.</p>
             </li>
             <li>
-              <h3>On your own keys</h3>
-              <p>Your own Anthropic or OpenAI key. We never resell model usage.</p>
+              <h3>Your own API keys</h3>
+              <p>
+                Agents use your own Anthropic or OpenAI key, or one your workspace's owner sets. We don't resell model
+                usage.
+              </p>
             </li>
             <li>
-              <h3>Verified, on the commit they pushed</h3>
+              <h3>Checked on the exact commit</h3>
               <p>Your approved checks run on the exact commit an agent pushed, and the proof names it.</p>
             </li>
             <li>
-              <h3>Paced to your team's review</h3>
-              <p>No agent starts new work while too many finished tickets wait for review.</p>
+              <h3>Paced to your team's reviews</h3>
+              <p>Set a review limit and no agent starts new work while too many finished tickets wait for review.</p>
             </li>
             <li>
-              <h3>Verified work merges itself</h3>
-              <p>Each pull request merges once verified; high-risk or unverified work waits for you.</p>
+              <h3>Verified work merges automatically</h3>
+              <p>
+                On by default: an agent's pull request merges once its proof is verified and every GitHub check has
+                passed. High-risk or unverified work waits for a person, and owners can turn it off.
+              </p>
             </li>
             <li>
               <h3>A workspace of its own</h3>
-              <p>Its own engine, address and storage, backed up daily. Nothing shared.</p>
+              <p>Each workspace has its own engine, address and storage, backed up daily.</p>
             </li>
             <li>
               <h3>People and roles</h3>
               <p>Sign in with GitHub. Owners change settings, members answer and approve, viewers read.</p>
             </li>
             <li>
-              <h3>High-risk calls, delegated</h3>
-              <p>Owners make high-risk calls, and can name others who may.</p>
+              <h3>Who makes high-risk decisions</h3>
+              <p>Owners make high-risk decisions, and can name others who may.</p>
             </li>
             <li>
-              <h3>Take it home anytime</h3>
+              <h3>Export anytime</h3>
               <p>
                 Download everything as plain files and carry on with <span class="mark">Teamtrail Local</span>, for
                 free.
@@ -301,8 +313,8 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Next on the trail</span>
-              <h2 id="s-trust">In your pocket, then open to everyone.</h2>
+              <span class="eyebrow">What's next</span>
+              <h2 id="s-trust">A phone app, then plans for everyone.</h2>
             </div>
             <p>What we're building next, in this order. Early access gets each one as it lands.</p>
           </header>
@@ -318,8 +330,8 @@
             <li>
               <h3>Simple plans</h3>
               <p>
-                A seat per person with a shared pool of agent hours, and a free trial with no card. Nothing runs past
-                your limit unless you allow it.
+                Planned: a seat per person with a shared pool of agent hours, and a free trial with no card. Agents stop
+                at your limit unless you allow more. Prices aren't set yet.
               </p>
             </li>
           </ul>

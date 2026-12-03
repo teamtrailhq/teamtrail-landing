@@ -7,14 +7,14 @@
     <title>Teamtrail features: decisions, evidence and proof for your AI coding agents</title>
     <meta
       name="description"
-      content="Everything in the Teamtrail Lookout: the trail map, agents in parallel, what needs you, verification your agents can't game (the app walked like a user, check guard, the whole trail verified together, reviews by another model, rules from past mistakes, flaky checks caught) and a signed proof for every finished ticket."
+      content="What Teamtrail does for AI coding agents like Claude Code and Codex: a shared plan of tickets, agents working in parallel, one list of the decisions that need you, and verification they can't game (user flows tested in the running app, a check guard, checks run again on main, reviews by another model, rules from past mistakes, flaky checks caught), with a signed proof for every finished ticket."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Teamtrail" />
     <meta property="og:title" content="Teamtrail features: decisions, evidence and proof for your AI coding agents" />
     <meta
       property="og:description"
-      content="Everything the Lookout does: the trail map, what needs you, checks and review, a signed proof for every finished ticket, guides and all your repos in one view."
+      content="What Teamtrail does: a shared plan for your coding agents, one list of the decisions that need you, checks it runs itself, a signed proof for every finished ticket, guides, and all your repos in one view."
     />
     <meta property="og:url" content="%SITE_URL%/features/" />
     <meta property="og:image" content="%SITE_URL%/media/brand/og-image-1200x630.png" />
@@ -56,9 +56,10 @@
       <section class="hero hero--page" aria-labelledby="page-title">
         <div class="wrap hero__inner">
           <span class="hero__badge" data-scramble>Features</span>
-          <h1 id="page-title">Everything the Lookout does.</h1>
+          <h1 id="page-title">What Teamtrail does.</h1>
           <p class="hero__lede">
-            Many agents on one big project, and every piece verified. The details are in the <a href="/docs/">docs</a>.
+            Run several coding agents on one big project and check every piece of their work. Each feature gets a line
+            here; the details are in the <a href="/docs/">docs</a>.
           </p>
         </div>
       </section>
@@ -68,10 +69,13 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Chart the trail</span>
-              <h2 id="f-chart">Big work, mapped as decisions.</h2>
+              <span class="eyebrow">Plan the work</span>
+              <h2 id="f-chart">Break big work into tickets.</h2>
             </div>
-            <p>A trail leads to a destination. Tickets are the research, calls and building on the way.</p>
+            <p>
+              A trail is one piece of big work with a destination. Its tickets are the research, decisions and building
+              it takes to get there, and each waits for the tickets it depends on.
+            </p>
           </header>
           <div class="theme-row">
             <!-- @include scene-plan -->
@@ -82,7 +86,10 @@
               </li>
               <li>
                 <h3>A plan you approve in one step</h3>
-                <p>An agent studies what exists. You approve its brief and every ticket's criteria together.</p>
+                <p>
+                  An agent reads the codebase and writes a brief. You approve the brief and every ticket's criteria
+                  together.
+                </p>
               </li>
               <li>
                 <h3>A field guide that remembers</h3>
@@ -91,7 +98,8 @@
               <li>
                 <h3>Reroutes you approve</h3>
                 <p>
-                  When an assumption breaks, an agent proposes a new route, drawn on the map.
+                  When an assumption turns out wrong, an agent proposes a change to the plan, shown on the map for you
+                  to approve.
                   <a href="/docs/adaptive-trails/">Read more</a>
                 </p>
               </li>
@@ -105,12 +113,12 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Agents work in parallel</span>
-              <h2 id="f-parallel">Many agents, nobody lost.</h2>
+              <span class="eyebrow">Parallel work</span>
+              <h2 id="f-parallel">Run several agents at once.</h2>
             </div>
             <p>
-              Claude Code, Codex or any MCP agent take the ready work. Locally,
-              <span class="mark">Teamtrail</span> never merges.
+              Claude Code, Codex or any MCP agent picks up tickets as they become ready. On your machine,
+              <span class="mark">Teamtrail</span> never merges anything.
             </p>
           </header>
           <div class="theme-row theme-row--flip">
@@ -121,13 +129,16 @@
                 <p>A branch per task; nothing is merged, pushed or deleted for you.</p>
               </li>
               <li>
-                <h3>A warning before paths cross</h3>
-                <p>Agents say which files they'll change. Overlaps reach you before the conflict.</p>
+                <h3>Early warning about overlapping changes</h3>
+                <p>
+                  Agents say which files they'll change when they claim a ticket, so you see an overlap before it
+                  becomes a merge conflict.
+                </p>
               </li>
               <li>
                 <h3>The right model for each job</h3>
                 <p>
-                  Research on fast models, the big calls on the strongest.
+                  If you turn it on, research goes to fast models and the hardest tickets to the strongest.
                   <a href="/docs/model-matching/">Model matching</a>
                 </p>
               </li>
@@ -152,10 +163,13 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">You decide what matters</span>
-              <h2 id="f-decide">Only the decisions that need you.</h2>
+              <span class="eyebrow">Decisions</span>
+              <h2 id="f-decide">The decisions that need you, in one list.</h2>
             </div>
-            <p>Hands-off by default: agents keep going, you decide, and the decision is written down.</p>
+            <p>
+              Hands-off is the default view: agents keep working, questions that need you wait in one list, and every
+              answer is recorded.
+            </p>
           </header>
           <div class="theme-row">
             <!-- @include scene-decide -->
@@ -165,19 +179,23 @@
                 <p>Most urgent first. Or beside the ticket on the map, in Slack, or with <code>/scout inbox</code>.</p>
               </li>
               <li>
-                <h3>Risky calls are yours by rule</h3>
-                <p>Data, logins, billing: agents can't make those calls themselves.</p>
+                <h3>High-risk decisions are yours</h3>
+                <p>
+                  By default, agents can't decide on schemas, auth, billing, breaking API changes or deleting data
+                  themselves. Your risk policy sets the rest.
+                </p>
               </li>
               <li>
-                <h3>Paced to your review</h3>
+                <h3>Work paced to your reviews</h3>
                 <p>
-                  New work waits when reviews pile up; code nobody asked for is flagged.
+                  Set a review limit and agents start no new work while too many finished tickets wait for you. Changes
+                  outside the files an agent declared are flagged.
                   <a href="/docs/review-capacity/">Review capacity</a>
                 </p>
               </li>
               <li>
                 <h3>Since you were away</h3>
-                <p>Calls agents made, to keep or overrule, plan changes and verified work.</p>
+                <p>Decisions agents made themselves, to keep or overrule, plus plan changes and verified work.</p>
               </li>
             </ul>
           </div>
@@ -189,11 +207,12 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Verified, not claimed</span>
-              <h2 id="f-verify">“Done” is a claim. <span class="mark">Teamtrail</span> checks it.</h2>
+              <span class="eyebrow">Verification</span>
+              <h2 id="f-verify">How finished work gets checked.</h2>
             </div>
             <p>
-              Criteria before work, gaps that close themselves, gates you try in observe first.
+              You agree acceptance criteria before work starts. Each ticket's proof lists what's still missing and who
+              it waits on, and you can run any gate in observe mode before it holds work back.
               <a href="/docs/verification/">How verification works</a>.
             </p>
           </header>
@@ -201,11 +220,14 @@
             <!-- @include scene-criteria -->
             <ul class="points reveal" role="list">
               <li>
-                <h3>Walked like a user</h3>
-                <p>Teamtrail starts your app and walks each agreed flow, keeping its own screenshot.</p>
+                <h3>Real user flows, tested</h3>
+                <p>
+                  Once you've told it how to start your app, Teamtrail runs each agreed user flow in a browser and keeps
+                  its own screenshot.
+                </p>
               </li>
               <li>
-                <h3>Checks the work can't change</h3>
+                <h3>Checks the work can't weaken</h3>
                 <p>
                   A pass counts only if the work didn't edit what the check runs, weaken the tests or silence the
                   linter.
@@ -213,23 +235,28 @@
               </li>
               <li>
                 <h3>The whole trail, verified together</h3>
-                <p>Once its pull requests merge, the checks run again on main, all tickets together.</p>
+                <p>Once every ticket's work is merged, the checks run again on main with all of it together.</p>
               </li>
               <li>
                 <h3>Reviews by a different model</h3>
-                <p>The proof shows the author's and the reviewer's models.</p>
+                <p>A review can go to an agent on another model, and the proof shows both models.</p>
               </li>
               <li>
                 <h3>Rules from past mistakes</h3>
-                <p>Touch these files, run this check or answer this question, with the incident behind it.</p>
+                <p>
+                  Changes to the files you name must pass a check or answer a question, with the reason written down.
+                </p>
               </li>
               <li>
                 <h3>Flaky checks caught</h3>
-                <p>Failed, then passed on the same commit? Not verified until you say so.</p>
+                <p>A check that failed and then passed on the same commit isn't verified until you've looked at it.</p>
               </li>
               <li>
-                <h3>A signed proof on every pull request</h3>
-                <p>Checks, review and decisions, signed and checkable by anyone, as a required check.</p>
+                <h3>A signed proof for every ticket</h3>
+                <p>
+                  The checks, reviews and decisions behind the work, signed. If you want, it's posted on the pull
+                  request, where a GitHub Action can make verifying it a required check.
+                </p>
               </li>
             </ul>
           </div>
@@ -242,7 +269,7 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">On the record</span>
-              <h2 id="f-record">Every call and every result, kept.</h2>
+              <h2 id="f-record">Every decision and result, recorded.</h2>
             </div>
           </header>
           <div class="theme-row">
@@ -250,7 +277,10 @@
             <ul class="points reveal" role="list">
               <li>
                 <h3>The logbook</h3>
-                <p>The question, your words, the alternatives and who decided, by name.</p>
+                <p>
+                  Each decision with the question asked, your answer in your own words, the alternatives and who made
+                  it.
+                </p>
               </li>
               <li>
                 <h3>You don't get asked twice</h3>
@@ -261,9 +291,9 @@
                 <p>Verified first time, rework and cost, by model and agent, from your own tickets.</p>
               </li>
               <li>
-                <h3>What came back</h3>
+                <h3>Work that came back</h3>
                 <p>
-                  Work verified and later reopened or reverted, counted, with a rule to add from it.
+                  Verified work that was later reopened or reverted is counted, and you can turn it into a diff rule.
                   <a href="/docs/trail-stats/">Trail stats</a>
                 </p>
               </li>
@@ -288,16 +318,19 @@
               <p>Markdown in your repo, or GitHub Issues and Linear, synced both ways.</p>
             </li>
             <li>
-              <h3>Approvals live with you</h3>
-              <p>Editing files never opens a gate: changes wait for you on your machine.</p>
+              <h3>Approvals stay on your machine</h3>
+              <p>
+                Editing Teamtrail's files directly never gets past a gate: the change waits until you accept it on your
+                machine.
+              </p>
             </li>
             <li>
               <h3>Paired browsers only</h3>
               <p>The Lookout opens only where you signed in. A phone pairs with a code.</p>
             </li>
             <li>
-              <h3>Never on your behalf</h3>
-              <p>It never answers, approves or starts agents for you.</p>
+              <h3>Nothing done in your name</h3>
+              <p>It never answers or approves anything for you, and on your machine it never starts an agent.</p>
             </li>
           </ul>
         </div>
@@ -309,7 +342,7 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">Now in early access, and next</span>
-              <h2 id="f-next">Less herding, not less judgment.</h2>
+              <h2 id="f-next">Cloud, mobile and plans.</h2>
             </div>
           </header>
           <div class="cards cards--3">
@@ -319,19 +352,23 @@
               </div>
               <h3>Agents that work while your laptop is closed</h3>
               <p>
-                Claude Code or Codex on your trails, each in its own sandbox; verified pull requests merge themselves.
+                Cloud can run Claude Code or Codex on your trails, each run in its own sandbox. Verified pull requests
+                can merge automatically; anything else waits for you.
                 <a href="/cloud/">More about Cloud</a>
               </p>
             </article>
             <article class="card reveal">
               <div class="card__top"><span class="card__n">Phone</span><span class="tag tag--soon">Coming</span></div>
-              <h3>The Lookout on your home screen</h3>
-              <p>A notification only for the calls that need you now.</p>
+              <h3>Teamtrail on your phone</h3>
+              <p>
+                An iPhone app for Cloud workspaces that notifies you only about what needs you.
+                <a href="/mobile/">About the app</a>
+              </p>
             </article>
             <article class="card reveal">
               <div class="card__top"><span class="card__n">Plans</span><span class="tag tag--soon">Coming</span></div>
               <h3>Plans and billing for Cloud</h3>
-              <p>A seat per person, a shared pool of agent hours, and a free trial.</p>
+              <p>Planned: a seat per person with a shared pool of agent hours, and a free trial.</p>
             </article>
           </div>
         </div>

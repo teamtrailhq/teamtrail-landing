@@ -77,13 +77,13 @@ When your Teamtrail isn't running, Scout says so ("Your Teamtrail isn't runningâ
 
 ## What passes through the Scout service
 
-- **Passes through, in memory only:** the questions, answers, digests and approvals Scout posts, your clicks, `/scout` commands, @Scout mentions and DMs to Scout, and the threads you save as decisions. The service doesn't store or log their text.
+- **Passes through, in memory only:** the questions, answers, digests and approvals Scout posts, Scout's read-only answers (ticket states, decision summaries), your clicks, `/scout` commands, @Scout mentions and DMs to Scout, and the threads you save as decisions. The service doesn't store or log their text.
 - **Stored by the service:** your workspace's bot token (encrypted), your Slack user and workspace ids, your link (a hash of its secret, never the secret), and for up to 30 days the ids of messages your Teamtrail posted, so clicks go back to it.
-- **Never leaves your machine:** trails, tickets, decisions, approvals, evidence and the gates that decide what counts as your word.
+- **Stays on your machine (or in your GitHub or Linear tracker):** your trails, tickets and decision records, approvals, evidence and the gates that decide what counts as your word. Of these, only the text Scout posts to Slack, listed above, goes through the service.
 
 See the [privacy policy](/privacy/) for retention and deletion, and [Security](/docs/security/#slack) for what this means for trust.
 
-The app asks Slack for these bot scopes: `commands`, `chat:write`, `im:write`, `channels:history`, `groups:history`, `im:history`, `mpim:history` (to read a thread you save as a decision), `users:read`, and `channels:read` and `groups:read` (so Scout posts only to channels the owner is in).
+The app asks Slack for these bot scopes: `commands`, `chat:write`, `im:write`, `channels:history`, `groups:history`, `im:history`, `mpim:history` (to read a thread you save as a decision), `users:read`, `channels:read` and `groups:read` (so Scout posts only to channels the owner is in), and `app_mentions:read` (for @Scout mentions).
 
 ## Settings
 

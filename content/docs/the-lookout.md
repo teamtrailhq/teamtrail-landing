@@ -1,6 +1,6 @@
 # The Lookout
 
-The web app `teamtrail` serves on your machine, at `http://127.0.0.1:7420/`, where you steer your trails. It opens only in browsers you've paired; `teamtrail` opens yours ready to sign in: see [Sign in to the Lookout](/docs/sign-in/). It opens on the repo you started it in, and can supervise your other repos too ([All projects](/docs/all-projects/)). This is what's in it and where to find it.
+The web app `teamtrail` serves on your machine, at `http://127.0.0.1:7420/`, where you follow your trails and answer agents. It opens only in browsers you've paired; `teamtrail` opens yours ready to sign in: see [Sign in to the Lookout](/docs/sign-in/). It opens on the repo you started it in, and can supervise your other repos too ([All projects](/docs/all-projects/)). This is what's in it and where to find it.
 
 ## Hands-off and Hands-on
 

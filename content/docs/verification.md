@@ -1,13 +1,26 @@
 # Verification and criteria
 
-Agents agree on what done means before they start, and every claim of done is checked against your repo's own checks, the app walked like a user, a review by an agent on another model or your sign-off. Gates make a pass earn it: the work can't change what its checks run or weaken the tests, a pass on retry doesn't count, rules from past mistakes apply to the files they cover, reviews go to another model, and the whole trail is verified together on your default branch once it's merged.
+Before an agent starts a ticket, it writes what done means as acceptance criteria, and you confirm them. When the agent says the work is done, Teamtrail checks the claim: it runs your repo's own checks itself and, depending on the ticket's [level](#verification-levels), opens a review by another agent or asks for your sign-off. If you set it up, Teamtrail also starts your app and runs the [user flows](#user-flows) in your criteria in a browser.
+
+[Gates](#gates-off-observe-enforce) decide whether a pass counts: the work can't change what its checks run or weaken the tests, a pass on retry doesn't count, [diff rules](#diff-rules) apply to the files they cover, and reviews go to an agent on another model first. Once every ticket is merged, the whole trail is checked together on your default branch.
+
+Teamtrail keeps what it checked apart from what it was told:
+
+| Source                                                                                                      | How it counts                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Checks Teamtrail runs, and user flows it walks                                                              | Verified. A criterion with `check:` evidence counts as verified by that check. |
+| The agent's other evidence (`test:`, `command:`, `pr`, `screenshot:`), checklist answers, diff-rule answers | Claimed: recorded and shown as the agent's word.                               |
+| A review                                                                                                    | Another agent's verdict, at `checks+review`. The proof names both models.      |
+| Your approval, and `manual` criteria                                                                        | Your sign-off, at `checks+review+human` or for that criterion.                 |
+
+A verified [proof](#verified-by-teamtrail) records which of these passed. It doesn't mean the code has no bugs.
 
 On this page:
 
 - [Verification levels](#verification-levels) and [what happens on completion](#what-happens-on-completion)
 - [Done means verified](#done-means-verified): gaps that close themselves, and the few that are yours
 - [Gates: off, observe, enforce](#gates-off-observe-enforce)
-- [User flows](#user-flows): the app walked like a user
+- [User flows](#user-flows): your app run through a user's steps
 - [Check guard](#check-guard), [flaky checks](#flaky-checks) and [diff rules](#diff-rules)
 - [Independent review](#independent-review)
 - [Trail verified together](#trail-verified-together)
@@ -104,7 +117,7 @@ The modes are stored in `gates` in [verification.json](/docs/verification-json/#
 
 ## User flows
 
-Checks prove what the code does. A user flow proves what the user sees: Teamtrail starts your app and walks a criterion like a person would, with your project's own Playwright, and keeps its own screenshot.
+Checks prove what the code does. A user flow proves what the user sees: Teamtrail starts your app, runs a criterion's steps in a browser with your project's own Playwright, and keeps its own screenshot.
 
 **Written before the work.** When an agent charts a ticket whose result a user can see, it gives that criterion kind `e2e` and a flow of plain steps: open a page, click, type, press a key, then see a text or be at a path. You confirm the flow with the criteria, in the Full ticket or with [Approve the plan](/docs/hands-off/#approve-the-plan), where its steps show under the criterion:
 
@@ -118,7 +131,7 @@ Checks prove what the code does. A user flow proves what the user sees: Teamtrai
 
 The agent that builds the ticket must pass a flow it didn't write. A flow changed after you confirmed it needs your confirmation again, so it can't be bent to fit the work.
 
-**Walked after the checks pass.** Teamtrail starts the app as [`app` in verification.json](/docs/verification-json/#app) says, on a free port in the ticket's worktree, waits until it answers, and walks each confirmed flow. It writes the browser test itself from the steps (no agent-written code runs, and your own Playwright config is never used), then stops the app.
+**Walked after the checks pass.** Teamtrail starts the app as [`app` in verification.json](/docs/verification-json/#app) says, on a free port in the ticket's worktree, waits until it answers, and walks each confirmed flow. It writes the browser test itself from the steps (no test code an agent wrote runs, and your own Playwright config is never used), then stops the app.
 
 - A flow that passes proves its criterion: **AC-2 ✓ walked by Teamtrail**, with the screenshot Teamtrail took. The agent gives no evidence for it.
 - A flow that fails sends the work back, naming the step: "user flow failed at step 4: getByText('Release 2.0') · element(s) not found".
@@ -197,7 +210,7 @@ Two agents are on the same model when their model ids match after dropping the d
 - **Observe** (the default): the review counts, and the proof says it was reviewed by the same model.
 - **Enforce**: a same-model `PASS` doesn't count. A new review waits for an agent on another model ("Review #12 waits for an agent on another model than claude-opus-5-5"). You can **Approve** the work anyway, but its proof stays not verified.
 
-The proof and the Lookout name both: "Reviewed by claude-03 on claude-opus-5-5 · the same model as the author" when they match. The reviewer calls `submit_review` with `PASS`, `FAIL` (back for rework with findings) or `NEEDS_HUMAN`. With `reviewer` on the trail's team, review tickets come with the reviewer [guide](/docs/guides/), and the reviewer answers its checklist.
+The proof and the Lookout name both: "Reviewed by claude-03 on claude-opus-5-5 · the same model as the author" when they match. The reviewer calls `submit_review` with `PASS`, `FAIL` (back for rework with findings) or `NEEDS_HUMAN`. Review tickets get the reviewer [guide](/docs/guides/) by default (see [Guides by type](/docs/guides/#guides-by-ticket-type)), and the reviewer answers its checklist.
 
 A ticket's guide can add checks from `verification.json` to the ones its completion runs, never remove one or change the level.
 
@@ -272,7 +285,7 @@ Every completed ticket can carry a report of what Teamtrail recorded, for the pu
 - what the [gates](#gates-off-observe-enforce) found: a change to what the checks run or a pass on retry, and who accepted it; the diff rules that applied, their checks and the answers (shown as claimed);
 - the decisions the work relies on, on the ticket and on the tickets it was blocked by, each with who made the call, by name: git's `user.name` on the machine where you decided, or the person signed in to a hosted Lookout.
 
-The report opens with a badge, **Teamtrail verified** or **Teamtrail not verified**. A ticket is verified when its latest attempt passed everything its [level](#verification-levels) asks: the checks passed, no criterion is missing or failed and you confirmed the criteria, plus an independent review at `checks+review`, plus your approval at `checks+review+human`, and no enforced gate holds it. A pass you accepted past the check guard or the flaky gate counts, and the report says who accepted it; a same-model review under an enforced `independent-review` never does. Otherwise the report lists what's missing, one line each, and the Lookout says who closes each: see [Done means verified](#done-means-verified). A completion from a [remote agent](/docs/remote-agents/) is never verified here, because no check ran on this machine.
+The report opens with a badge, **Teamtrail verified** or **Teamtrail not verified**. A ticket is verified when its latest attempt passed everything its [level](#verification-levels) asks: the checks passed, no criterion is missing or failed and you confirmed the criteria, plus an independent review at `checks+review`, plus your approval at `checks+review+human`, and no enforced gate holds it. A pass you accepted past the check guard or the flaky gate counts, and the report says who accepted it; a same-model review under an enforced `independent-review` never does. Otherwise the report lists what's missing, one line each, and the Lookout says who closes each: see [Done means verified](#done-means-verified). A completion from a [remote agent](/docs/remote-agents/) is verified only when the server it connects through ran its checks with a check runner, as [Teamtrail Cloud](/docs/cloud/#verified-on-the-commit-they-pushed) does, on a named commit. Otherwise its proof says no check ran here.
 
 **Getting the report.** Run [`teamtrail proof <ticket>`](/docs/cli/#teamtrail-proof), or let the agent call [`proof_report`](/docs/mcp-tools/#working-and-completing): agents are told to put it in the pull request description unchanged when they open one. In the Lookout, the ticket's **Full ticket** shows it too, with **Copy for PR**.
 

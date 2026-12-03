@@ -42,15 +42,15 @@ When a ticket has active guides, the claim result has `guides`, one entry per gu
 | `instructions`          | The guide's body: the role to take on.                                                              |
 | `checklist`             | The items to answer when completing.                                                                |
 | `requiredChecks`        | Checks from `verification.json` this guide adds to the ticket.                                      |
-| `preferredAgent`        | Optional and advisory. Teamtrail never picks or starts an agent.                                    |
+| `preferredAgent`        | Optional and advisory. Teamtrail doesn't use it to pick or start an agent.                          |
 
 A claim carries up to 32 KB of guide instructions in all. A guide past that comes with `instructionsOmitted` and the claim with a `guidesNote`; its checklist and checks still apply.
 
 When a ticket takes a guide that can't be used now (not installed, not approved, edited after approval or failing the lint), the claim has a line for it in `guideWarnings`. The agent works the ticket without that guide's instructions, its last approved checks still run, and you see the guide in [Waiting on you](/docs/waiting-on-you/).
 
-When you add or remove a guide on a ticket an agent is working, its next `report_progress` returns `guidesChanged`, and a refused completion hands it over too. The agent works in the added guide; a removed guide no longer needs its checklist.
+When you add or remove a guide on a ticket an agent is working, its next `report_progress` returns `guidesChanged`, and a refused completion hands it over too. The agent then follows the added guide too; a removed guide no longer needs its checklist.
 
-Guide text never overrides Teamtrail's rules: an agent still never reviews its own work, never answers or approves for you, and never edits verification or guide files.
+Guide text never overrides Teamtrail's rules: an agent still can't review its own work or answer or approve for you, and a change it makes to verification or guide files takes effect only once you approve it.
 
 ## The checklist
 

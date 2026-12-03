@@ -7,7 +7,7 @@
     <title>Teamtrail guides: review, QA, security and docs know-how for AI agents</title>
     <meta
       name="description"
-      content="Teamtrail guides: every ticket type gets its reviewer, QA lead, security expert or architect. Whichever agent takes the ticket follows its guides and answers their checklists before the work counts as done. Five built in, more in the catalog, or write your own."
+      content="Teamtrail guides give AI coding agents instructions and checklists for the kind of work a ticket is: an architect on research, QA and security on building, a reviewer on reviews. Five are built in, more are in the catalog, or you can write your own."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Teamtrail" />
@@ -67,8 +67,9 @@
           <span class="hero__badge" data-scramble>Guides · Available now</span>
           <h1 id="page-title">Specialist know-how for every ticket.</h1>
           <p class="hero__lede">
-            Every ticket comes with its guides: an architect on research, QA and security on the build, a reviewer on
-            the review. Any agent that takes it can't finish until every checklist is answered.
+            Guides are instructions and checklists your agents get for the kind of work a ticket is: an architect on
+            research, QA and security on building, a reviewer on reviews. An agent can't finish a ticket until it has
+            answered every checklist item, and any check a guide adds is run by Teamtrail.
           </p>
           <div class="hero__actions">
             <div class="cmd cmd--wide">
@@ -116,20 +117,26 @@
             </li>
             <li>
               <span class="n">02</span>
-              <h3>It comes with the ticket</h3>
-              <p>Set by ticket type. Change them per trail, or on a single ticket in the Lookout.</p>
+              <h3>Assigned by ticket type</h3>
+              <p>
+                Each ticket type has its guides. Change them for a trail, or add or remove one on a single ticket in the
+                Lookout.
+              </p>
             </li>
             <li>
               <span class="n">03</span>
-              <h3>The work meets the checklist</h3>
-              <p>Any agent, any model, gets the instructions and can't finish until every item is answered.</p>
+              <h3>The agent answers the checklist</h3>
+              <p>
+                Whichever agent takes the ticket gets the instructions and can't finish until it has answered every
+                item. Its answers are recorded as its own claims.
+              </p>
             </li>
           </ul>
           <div class="runs runs--spaced">
             <article class="run reveal">
               <!-- @include scene-guides -->
               <div class="run__copy">
-                <h3>Guides and results, on the ticket</h3>
+                <h3>Guides and results on each ticket</h3>
                 <p>
                   The full ticket shows its guides, here QA and Security by its type and Accessibility added, each
                   checklist answered and the checks that passed.
@@ -146,7 +153,7 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">The catalog</span>
-              <h2 id="s-catalog">Every guide you can bring today.</h2>
+              <h2 id="s-catalog">The guides you can add today.</h2>
             </div>
             <p>
               The five built-in guides are already in your project. A maintainer reads each catalog guide before it's
@@ -168,9 +175,9 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">Safe by design</span>
-              <h2 id="s-safe">A guide can raise the bar. Never lower it.</h2>
+              <h2 id="s-safe">A guide can add requirements, never remove them.</h2>
             </div>
-            <p>Enforced by <span class="mark">Teamtrail</span>, not by the guide.</p>
+            <p><span class="mark">Teamtrail</span> enforces this, whatever a guide says.</p>
           </header>
           <ul class="facts reveal" role="list">
             <li>
@@ -182,7 +189,7 @@
               <p>A command a guide proposes runs only after you approve it.</p>
             </li>
             <li>
-              <h3>Pinned and verified</h3>
+              <h3>Pinned to what you approved</h3>
               <p>A guide that changes after you approved it is switched off until you look.</p>
             </li>
             <li>
@@ -199,9 +206,9 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">Write your own</span>
-              <h2 id="s-write">Your team's know-how, in one short file.</h2>
+              <h2 id="s-write">Turn your team's practices into a guide.</h2>
             </div>
-            <p>A markdown file: a checklist and plain steps for the agent, started from a template.</p>
+            <p>A guide is one Markdown file with plain steps for the agent and a checklist, started from a template.</p>
           </header>
           <ul class="trio reveal" role="list">
             <li>
@@ -234,7 +241,7 @@
       <!-- START -->
       <section class="final" aria-labelledby="s-start">
         <div class="wrap final__inner reveal">
-          <h2 id="s-start">Bring your first guide.</h2>
+          <h2 id="s-start">Add your first guide.</h2>
           <p>One command adds one from the catalog, and you approve anything it wants to run.</p>
           <div class="hero__actions">
             <div class="cmd cmd--wide">

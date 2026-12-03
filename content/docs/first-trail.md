@@ -21,7 +21,7 @@ In Claude Code (Codex: `/prompts:scout new …`):
 /scout new "Let field researchers edit notes offline for a week"
 ```
 
-The agent first checks the work is trail-sized: a bug fix or a single endpoint doesn't need a trail. Then it asks 3–4 framing questions (who it's for, what done looks like, what's out of scope, what's already decided). Answer in the chat or in the Lookout's **Waiting on you** list. Chat answers guide the agent; calls that are yours to make need your answer in the Lookout or Slack, and high-risk ones in the Lookout.
+The agent first checks the work is trail-sized: a bug fix or a single endpoint doesn't need a trail. Then it asks 3–4 framing questions (who it's for, what done looks like, what's out of scope, what's already decided). Answer in the chat or in the Lookout's **Needs you** list. A chat answer guides the agent, but a call that is yours to make needs your answer in the Lookout or Slack, and a high-risk call needs it in the Lookout.
 
 ### Or write it in the Lookout
 
@@ -57,9 +57,9 @@ Criteria an agent charted with a ticket are yours to confirm before any agent st
 /scout resume
 ```
 
-Each agent claims the next ready ticket, agrees on [acceptance criteria](/docs/verification/), asks you only the calls your [risk policy](/docs/policy-json/) says are yours, and closes the ticket with a resolution, a decision record and evidence. Run more agents in parallel; see [Parallel work](/docs/parallel-work/).
+Each agent claims the next ready ticket, works to its [acceptance criteria](/docs/verification/), asks you only the calls your [risk policy](/docs/policy-json/) says are yours, and closes the ticket with a resolution, a decision record and evidence. Run more agents in parallel; see [Parallel work](/docs/parallel-work/).
 
-## 5. Steer
+## 5. Follow the work
 
 - **Hands-off** (the default) opens on what needs you, most urgent first: answer or approve it right in the list. **Since you were away** tells you what agents decided and finished meanwhile. See [Hands-off and Hands-on](/docs/hands-off/).
 - **Hands-on** is the map: **N need you** in the header opens the most urgent thing in a bubble beside its ticket, and **More** in the trail bar lists everything that needs you, ranked. See [The Lookout](/docs/the-lookout/) and [Waiting on you](/docs/waiting-on-you/).

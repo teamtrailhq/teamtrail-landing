@@ -20,7 +20,7 @@ The `/scout` command drives Teamtrail from your agent's chat.
 
 1. Checks the work is trail-sized; a bug fix or a single endpoint is done directly, unless you ask for a trail.
 2. Asks 3–4 framing questions, one at a time (`ask_human` with `framing: true`): who it's for, what done looks like, what's out of scope, what's decided.
-3. Drafts the map: destination, decided, not yet specified, out of scope, assumptions, the trail's team of [guides](/docs/guides/) and tickets wired with `blockedBy`, then calls `start_trail`.
+3. Drafts the map: destination, decided, not yet specified, out of scope, assumptions, and the tickets with what each waits for (`blockedBy`), then calls `start_trail`. Tickets get their [guides](/docs/guides/) from their type.
 4. Does discovery and calls `submit_brief`; continues once you accept it.
 
 ## resume [trail]

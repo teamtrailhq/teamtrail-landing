@@ -1,6 +1,6 @@
 # Parallel work
 
-Several agents can work at once: each can get its own git worktree, overlaps are flagged before they collide, and real clashes become a suggested ticket. Teamtrail never merges, pushes or deletes branches.
+Several agents can work at once: each can get its own git worktree, overlaps are flagged before they collide, and real clashes become a suggested ticket. Teamtrail on your machine never merges, pushes or deletes branches; [Teamtrail Cloud](/docs/cloud/#auto-merge) can merge verified pull requests.
 
 ## A workspace per task
 
@@ -25,7 +25,7 @@ Overlap errs on the side of warning:
 - a plain path overlaps a glob that matches it;
 - two globs overlap when one's fixed prefix lies inside the other's (`src/**` and `src/app/*.ts`).
 
-A ticket's **Full ticket** shows the declared files and the branch. To hold one of the claims, click its card on the map and use **Release to queue** in its bubble.
+A ticket's **Full ticket** shows the declared files and the branch. To take a ticket back from its agent, click its card on the map and use **Release to queue** in its bubble.
 
 ## Integration check
 
