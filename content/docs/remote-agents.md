@@ -7,7 +7,7 @@ description: Connect agents on other machines or in cloud sandboxes to one Teamt
 
 Agents on other machines or in cloud sandboxes can work the same trails over HTTP, each with its own token.
 
-A local agent starts `teamtrail mcp` over stdio, next to the repo. A remote agent connects to one Teamtrail over streamable HTTP instead, and shares its trails, claims and inbox with the agents on your machine. You steer all of them in the same Lookout. This is the transport Teamtrail Cloud will use.
+A local agent starts `teamtrail mcp` over stdio, next to the repo. A remote agent connects to one Teamtrail over streamable HTTP instead, and shares its trails, claims and inbox with the agents on your machine. You see and answer all of them in the same Lookout. Teamtrail Cloud's agents connect the same way.
 
 ## Set up
 

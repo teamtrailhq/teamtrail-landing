@@ -61,7 +61,9 @@
                 <li>
                   <span class="mark">Teamtrail</span> running on your computer. Scout talks to it, and only to it.
                 </li>
-                <li>Scout answers only while it runs. When it's off, Scout tells you so.</li>
+                <li>
+                  Scout can only answer while Teamtrail is running on your computer. When it isn't, Scout tells you so.
+                </li>
               </ul>
               <div class="cmd cmd--static">
                 <span class="cmd__label">In your project</span>
@@ -94,11 +96,11 @@
           <header class="head reveal">
             <div class="head__title">
               <span class="eyebrow">What Scout does</span>
-              <h2 id="s-does">The calls that need you, where you already are.</h2>
+              <h2 id="s-does">Questions and approvals come to Slack.</h2>
             </div>
             <p>
-              Only what crosses your interrupt threshold gets its own message. Everything else waits in one digest per
-              trail.
+              Anything urgent enough to pass your interrupt threshold gets a message of its own. Everything else waits
+              for one digest per trail.
             </p>
           </header>
           <div class="cards cards--3">
@@ -128,7 +130,7 @@
             </article>
             <article class="card reveal">
               <span class="card__n">@Scout</span>
-              <h3>Ask Scout, like a teammate</h3>
+              <h3>Ask Scout about your project</h3>
               <p>
                 Mention @Scout, DM it or use <code>/scout</code>: “what's blocking #12?”, “what did we decide about
                 retention?”, “who's working?”. Only you see the answer. <code>/scout decide</code> records a decision.
@@ -136,7 +138,7 @@
             </article>
             <article class="card reveal">
               <span class="card__n">Save as decision</span>
-              <h3>Keep what a thread decided</h3>
+              <h3>Save a thread as a decision</h3>
               <p>
                 A message shortcut that records a Slack thread as a decision on a trail, or settles the ticket it was
                 about.
@@ -144,7 +146,7 @@
             </article>
             <article class="card reveal">
               <span class="card__n">Home tab</span>
-              <h3>See where you stand</h3>
+              <h3>Check your connection</h3>
               <p>Scout's Home tab shows whether it's connected for you, with a link to your Lookout.</p>
             </article>
           </div>
@@ -156,8 +158,8 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Connect in a minute</span>
-              <h2 id="s-connect">One app, added from the Lookout.</h2>
+              <span class="eyebrow">Connect</span>
+              <h2 id="s-connect">Add Scout from the Lookout.</h2>
             </div>
           </header>
           <ul class="trio reveal" role="list">
@@ -194,8 +196,8 @@
         <div class="wrap">
           <header class="head reveal">
             <div class="head__title">
-              <span class="eyebrow">Your trails stay home</span>
-              <h2 id="s-passes">What passes through, and what never does.</h2>
+              <span class="eyebrow">Your data</span>
+              <h2 id="s-passes">What goes through the Scout service.</h2>
             </div>
             <p>
               Slack can't reach your laptop, so <span class="mark">Scout</span> works through a small
@@ -206,14 +208,16 @@
           <div class="modes reveal">
             <article class="mode">
               <h3>Passes through the Scout service</h3>
-              <p>In memory, on its way between Slack and your machine. Never stored or logged.</p>
+              <p>
+                Held in memory on its way between Slack and your machine. The service doesn't store or log the text.
+              </p>
               <ul role="list">
                 <li>Questions, answers and digests that Scout posts or you send</li>
                 <li>Your clicks, <code>/scout</code> commands and Save as decision threads</li>
               </ul>
             </article>
             <article class="mode">
-              <h3>Never leaves your machine</h3>
+              <h3>Never goes through the service</h3>
               <p>Your <span class="mark">Teamtrail</span> decides; the service only carries messages.</p>
               <ul role="list">
                 <li>Your trails, tickets and code</li>
@@ -226,8 +230,9 @@
             </article>
           </div>
           <p class="slack-note reveal">
-            The service keeps only what it needs to deliver: your workspace's Slack token, encrypted, and a link between
-            your Slack account and your <span class="mark">Teamtrail</span>, stored as a hash. See the
+            The service keeps only what it needs to deliver messages: your workspace's Slack token, encrypted, your
+            Slack user and workspace ids, a link to your <span class="mark">Teamtrail</span> stored as a hash, and for
+            up to 30 days the ids of messages it posted. What Scout posts stays in Slack like any other message. See the
             <a href="/privacy/">privacy policy</a>.
           </p>
         </div>
@@ -245,7 +250,7 @@
           </header>
           <ul class="facts reveal" role="list">
             <li>
-              <h3>High risk needs the Lookout</h3>
+              <h3>High-risk decisions need the Lookout</h3>
               <p>
                 A question or a finished change that your risk policy rates high shows Open in Lookout in Slack. An
                 answer given in Slack never counts for it.

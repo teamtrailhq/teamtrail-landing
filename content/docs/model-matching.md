@@ -2,7 +2,7 @@
 
 Give each agent the tickets that fit the model it runs on: research on fast models, junctions on the strongest. It's off by default and switched on per trail.
 
-Teamtrail never picks, starts or switches a model. It reads the model an agent already runs on and offers that agent the tickets set for its tier.
+Teamtrail never picks or switches an agent's model. It reads the model an agent already runs on and offers that agent the tickets set for its tier.
 
 ## Turn it on
 

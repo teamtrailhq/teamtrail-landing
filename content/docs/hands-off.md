@@ -41,7 +41,7 @@ A long reason folds behind **Read more**. A row leaves as soon as it's handled, 
 
 ### Progress
 
-The trail at a glance: a segment per ticket, coloured as on the trail bar (the ones at work breathe), and the counts in words, such as **4 of 15 done · 2 verified · 1 at work · 3 need you · 6 not started**. **Show the map** draws a short version of the trail under it; the full map is Hands-on's. Under that, one row per agent at work: its ticket, its model and its step.
+The trail at a glance: a segment per ticket, coloured as on the trail bar (the ones at work pulse), and the counts in words, such as **4 of 15 done · 2 verified · 1 at work · 3 need you · 6 not started**. **Show the map** draws a short version of the trail under it; the full map is Hands-on's. Under that, one row per agent at work: its ticket, its model and its step.
 
 ### Since you were away
 

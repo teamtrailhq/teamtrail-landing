@@ -5,7 +5,7 @@ description: What only you approve in Teamtrail, where those approvals live, how
 
 # Approvals and security
 
-Agents can edit the files in your repo, and teammates push them. So what decides how work moves counts on your machine only once you approved it there.
+Agents can edit the files in your repo, and teammates push changes to them. So the files that control how work is checked and decided (check commands, the risk policy, verification levels, gates, accepted briefs and confirmed criteria) take effect on your machine only once you approve them there.
 
 ## What only you approve
 
