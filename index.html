@@ -4,14 +4,14 @@
     <!-- @include theme-head -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Teamtrail: hand big work to AI coding agents like Claude Code and Codex, and stay the one who decides</title>
+    <title>Teamtrail: one plan for your AI coding agents, like Claude Code and Codex, with checks it runs itself</title>
     <meta
       name="description"
       content="Teamtrail coordinates AI coding agents like Claude Code and Codex on one project. It splits big work into tickets they take in parallel, brings their questions to you in one list, and runs your checks itself before a ticket counts as done. Free, runs on your machine, works with any MCP agent."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Teamtrail" />
-    <meta property="og:title" content="Teamtrail: hand agents the big work, stay the one who decides" />
+    <meta property="og:title" content="Teamtrail: give your coding agents one plan to work from" />
     <meta
       property="og:description"
       content="Run several coding agents on one project without losing track. Tickets they take in parallel, one list for their questions, and checks Teamtrail runs itself before anything counts as done. For Claude Code, Codex and any MCP agent, on your machine."
@@ -59,13 +59,13 @@
         <div class="wrap hero__inner">
           <span class="hero__badge" data-scramble>For Claude Code, Codex and any MCP agent</span>
           <h1 id="hero-title" class="hero__title">
-            <span class="line">Hand agents the big work.</span>
-            <span class="line">Stay the one who decides.</span>
+            <span class="line">Give your coding agents</span>
+            <span class="line">one plan to work from.</span>
           </h1>
           <p class="hero__lede">
-            <span class="mark">Teamtrail</span> splits big work into tickets your agents take in parallel, brings their
-            questions to you in one list, and doesn't count a ticket as done until your checks pass. It runs on your
-            machine.
+            <span class="mark">Teamtrail</span> turns a big change into tickets your agents pick up in parallel, and
+            collects their questions in one place for you to answer. A ticket only counts as done once Teamtrail has run
+            your checks on it. It runs on your machine.
           </p>
           <div class="hero__actions" id="install">
             <!-- @include cmd -->
@@ -127,8 +127,8 @@
               <span class="kicker">1 · Plan</span>
               <h3>Turn an idea into a plan</h3>
               <p>
-                Describe what you want. An agent reads the code, writes a brief and charts tickets with acceptance
-                criteria. You approve it all in one step.
+                Describe what you want to build. One of your agents reads the code, writes a brief and breaks the work
+                into tickets with acceptance criteria. You approve the plan in one step.
               </p>
               <a class="read" href="/docs/trails-and-tickets/"
                 >Trails and tickets <span class="arrow" aria-hidden="true">→</span></a
@@ -139,8 +139,8 @@
               <span class="kicker">2 · Build in parallel</span>
               <h3>Agents work side by side</h3>
               <p>
-                Each agent claims the next ready ticket, in its own worktree if you like. Overlapping files are flagged
-                before they become merge conflicts.
+                Each agent claims the next ticket that isn't waiting on another, in its own git worktree if you want
+                one. When two agents touch the same files, you hear about it before it turns into a merge conflict.
               </p>
               <a class="read" href="/docs/parallel-work/"
                 >Parallel work <span class="arrow" aria-hidden="true">→</span></a
@@ -151,8 +151,8 @@
               <span class="kicker">3 · Decide</span>
               <h3>One inbox for every agent</h3>
               <p>
-                Agents' questions land in one list, most urgent first, and you answer in place. Schema, auth and billing
-                calls are yours by default.
+                Questions from all your agents land in one list, most urgent first, and you answer them there. By
+                default, decisions about database schemas, auth and billing come to you.
               </p>
               <a class="read" href="/docs/hands-off/"
                 >Answering agents <span class="arrow" aria-hidden="true">→</span></a
@@ -167,20 +167,21 @@
         <div class="wrap split">
           <div class="split__copy reveal">
             <span class="eyebrow">4 · Verify</span>
-            <h2 id="verified-title">Done means proven.</h2>
+            <h2 id="verified-title">Teamtrail checks the work itself.</h2>
             <p>
-              An agent saying it's finished isn't evidence. Criteria are agreed before work starts, and when an agent
-              submits, <span class="mark">Teamtrail</span> runs your approved checks itself. Failures go back with the
-              output; passes get a signed proof.
+              An agent saying it's finished isn't evidence. You agree the acceptance criteria before work starts, and
+              when an agent submits a ticket, <span class="mark">Teamtrail</span> runs your approved checks. If one
+              fails, the agent gets the output and has another go. When they pass, the ticket gets a signed proof of
+              exactly what ran.
             </p>
             <ul class="gates" role="list">
               <li>Tests, types and lint, run by Teamtrail</li>
-              <li>User flows walked in the running app</li>
+              <li>User flows tested in the running app</li>
               <li>No pass if the work edited its checks or skipped tests</li>
               <li>Review by an agent on a different model</li>
-              <li>Passes that needed a retry, held for you</li>
+              <li>A check that only passed on a retry waits for you</li>
               <li>Extra rules for files that bit you before</li>
-              <li>The whole trail run again on main after merge</li>
+              <li>Every check run again on main once it's all merged</li>
               <li>A signed proof anyone can verify</li>
             </ul>
             <div>
@@ -225,9 +226,10 @@
               <p>It can prepare a worktree and branch per ticket. It never merges, pushes or deletes them.</p>
             </li>
             <li>
-              <h3>Never on your behalf</h3>
+              <h3>You approve what it runs</h3>
               <p>
-                It never answers or approves for you, and check commands run only once you've approved them.
+                Check commands and setup steps run only after you've approved them. It never answers or approves
+                anything for you.
                 <a href="/docs/security/">Security</a>
               </p>
             </li>
@@ -257,7 +259,7 @@
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="wrap faq">
           <div class="faq__head reveal">
-            <h2 id="faq-title">Questions, answered.</h2>
+            <h2 id="faq-title">Frequently asked questions</h2>
           </div>
           <div class="faq__list reveal">
             <details>
@@ -265,8 +267,8 @@
                 <span class="q">What is <span class="mark">Teamtrail</span>?</span>
               </summary>
               <div>
-                A local tool for running several AI coding agents on one project. It breaks the work into tickets, sends
-                you only the decisions that are yours, and counts nothing as done until it's verified.
+                A local tool for working with several AI coding agents on one project. It breaks the work into tickets
+                and brings you only the decisions that are yours. Nothing counts as done until it's been checked.
               </div>
             </details>
             <details>
@@ -280,8 +282,8 @@
             <details>
               <summary><span class="q">Which agents does it work with?</span></summary>
               <div>
-                Any agent that connects over MCP. One command connects Claude Code or Codex and adds
-                <code>/scout</code> to their chat.
+                Any agent that connects over MCP. One command connects Claude Code or Codex and makes
+                <code>/scout</code> available in your agent's sessions.
               </div>
             </details>
             <details>
@@ -296,8 +298,10 @@
             <details>
               <summary><span class="q">Does my data leave my machine?</span></summary>
               <div>
-                No. Plans stay in your project folder, or in GitHub or Linear, which your computer talks to directly.
-                Your agents still use their own AI services.
+                Your trails stay in your project folder, or in GitHub or Linear if you use those, and your computer
+                talks to them directly. Teamtrail's servers only come into it if you connect Slack: questions and
+                answers then pass through our Scout service, which doesn't store their text. Your agents still use their
+                own AI providers. See the <a href="/privacy/">privacy policy</a>.
               </div>
             </details>
             <details>
