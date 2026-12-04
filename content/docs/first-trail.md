@@ -11,6 +11,16 @@ teamtrail
 
 Your browser opens on the Lookout's sign-in page: click **Sign in this browser**. If it opens signed out instead, use the one-time **Sign in** link printed in the terminal. See [Sign in to the Lookout](/docs/sign-in/).
 
+Then setup asks one thing at a time. Every step has **Next** whatever you chose, **Finish later** closes it, and **Settings → Project → Setup** opens it again:
+
+| Step       | What it asks                                                                                                                                                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tracker    | Where trails live: files in the repo, [GitHub Issues or Linear](/docs/trackers/).                                                                                                                                                                            |
+| Checks     | What done must pass. Teamtrail reads the repo and suggests checks, added and approved in one click. Checks committed but not approved here open **Settings → Approvals**; setup comes back when you close Settings. See [Verification](/docs/verification/). |
+| Branches   | A worktree and branch per ticket, or this checkout. Start from your main branch, pulled, with nothing uncommitted. See [Parallel work](/docs/parallel-work/).                                                                                                |
+| Your agent | The `npx teamtrail connect claude` (or `codex`) command to copy, and a tick once your agent starts working with Teamtrail. See [Connect your agent](/docs/connect-your-agent/).                                                                              |
+| Slack      | Optional: add Scout, so questions and approvals reach you in Slack. See [Slack](/docs/slack/).                                                                                                                                                               |
+
 If the repo already has trails or checks committed, **Settings → Project → Approvals** asks you to adopt them on this machine first: see [Approvals and security](/docs/security/#the-first-run).
 
 ## 2. Describe the trail

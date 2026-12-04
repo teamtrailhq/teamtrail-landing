@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { clippedCards, frameMap as frame, mapFrame } from './lib/frameMap.mjs';
 import { realProject } from './lib/realProject.mjs';
+import { passFirstRun } from './lib/passFirstRun.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // THEME=night captures into public/media/night/; the site swaps them in with the theme (src/theme.ts).
@@ -557,7 +558,7 @@ await project.signIn(page);
 await page.goto(project.url);
 await page.locator('.dialog.onboarding').waitFor({ timeout: 20000 });
 await wait(800);
-await page.getByRole('button', { name: 'Get started' }).click();
+await passFirstRun(page);
 // Hands-off is everyone's default; the briefing that opens on coming back is Hands-on's, so this capture starts there.
 await page.locator('.hands-off-home').waitFor({ timeout: 15000 });
 await mode('Hands-on');
