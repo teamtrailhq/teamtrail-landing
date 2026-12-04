@@ -11,7 +11,7 @@ teamtrail
 
 Your browser opens on the Lookout's sign-in page: click **Sign in this browser**. If it opens signed out instead, use the one-time **Sign in** link printed in the terminal. See [Sign in to the Lookout](/docs/sign-in/).
 
-Then setup asks one thing at a time. Every step has **Next** whatever you chose, **Finish later** closes it, and **Settings → Project → Setup** opens it again:
+Then setup asks one thing at a time. Every step has **Next** whatever you chose, and a step turns green with a ✓ once it is set up in the repo. Click any step's name to see and change what you chose. **Finish later** closes setup for this repo, and **Settings → Project → Setup** opens it again. Each repo gets its own setup:
 
 | Step       | What it asks                                                                                                                                                                                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
