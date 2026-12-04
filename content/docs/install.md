@@ -19,7 +19,7 @@ cd your-repo
 npx teamtrail   # or install it once: npm i -g teamtrail, then run `teamtrail`
 ```
 
-`teamtrail` starts a local server at `http://127.0.0.1:7420/`, opens your browser on the Lookout's sign-in page (one click signs in) and keeps trails as plain files in `./.teamtrail/` in the current folder. For another browser, it prints a one-time **Sign in** link in the terminal: see [Sign in to the Lookout](/docs/sign-in/). Agents and people can edit those files directly, and changes show up live. The same Lookout can show your other repos too: see [All projects](/docs/all-projects/).
+`teamtrail` starts a local server at `http://127.0.0.1:7420/`, opens your browser on the Lookout's sign-in page (one click signs in) and keeps trails as plain files in `./.teamtrail/` in the current folder. For another browser, it prints a one-time **Sign in** link in the terminal: see [Sign in to the Lookout](/docs/sign-in/). Agents and people can edit those files directly, and changes show up live. Setup then walks you through the tracker, the checks, branches, connecting your agent and Slack, each skippable: see [Your first trail](/docs/first-trail/). The same Lookout can show your other repos too: see [All projects](/docs/all-projects/).
 
 ## Options
 
