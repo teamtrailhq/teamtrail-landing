@@ -14,6 +14,7 @@ import { AGAIN, CHECK_IN, FRAME, RESUME, SETUP, START } from './journey/scenes.m
 import { installStage } from './journey/stage.mjs';
 import { GUARDED, TRAIL, setUpVerifiedTrail } from './journey/verifiedTrail.mjs';
 import { realProject } from './lib/realProject.mjs';
+import { passFirstRun } from './lib/passFirstRun.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // THEME=night captures into public/media/night/; the site swaps them in with the theme (src/theme.ts).
@@ -166,7 +167,7 @@ await project.signIn(page);
 const verified = await setUpVerifiedTrail({ project, page });
 await page.goto(project.url);
 await page.locator('.dialog.onboarding').waitFor({ timeout: 20000 });
-await page.getByRole('button', { name: 'Get started' }).click();
+await passFirstRun(page);
 // Hands-off is everyone's default: the story opens on its home, on the seed's trail mid-flight.
 await page.locator('.hands-off-home').waitFor({ timeout: 15000 });
 await switchTrail('Offline-first');

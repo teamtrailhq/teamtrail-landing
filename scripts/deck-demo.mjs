@@ -14,6 +14,7 @@ import { chromium } from 'playwright-core';
 import { CHANGES, makeAcmeShop, writeFiles } from './deck/acmeShop.mjs';
 import { connectAgent } from './deck/agents.mjs';
 import { startLines } from './lib/connectLines.mjs';
+import { passFirstRun } from './lib/passFirstRun.mjs';
 import { ANSWER, CAPTIONS, CONNECT, END, NEW_TRAIL, STATUS } from './deck/scenes.mjs';
 import { installStage } from './journey/stage.mjs';
 
@@ -74,7 +75,7 @@ const dayPrefs = (theme) => {
   await setup.addInitScript(dayPrefs, 'day');
   await signIn(setup, started.link);
   await setup.locator('.dialog.onboarding').waitFor({ timeout: 20000 });
-  await setup.getByRole('button', { name: 'Get started' }).click();
+  await passFirstRun(setup);
   await setup.goto(`${started.url}?settings=approvals`);
   const row = setup.locator('.ap-row', { hasText: 'Check commands in verification.json' });
   await row.getByRole('button', { name: 'Approve' }).click({ timeout: 20000 });
@@ -142,7 +143,7 @@ await reloaded;
 await caption(CAPTIONS.signIn);
 await page.locator('.dialog.onboarding').waitFor({ timeout: 20000 });
 await wait(2200);
-await page.getByRole('button', { name: 'Get started' }).click();
+await passFirstRun(page, { beat: 1500 });
 await wait(1500);
 
 // 3. One command connects Claude Code.
