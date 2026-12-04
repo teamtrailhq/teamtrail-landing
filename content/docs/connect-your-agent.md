@@ -11,13 +11,15 @@ The `teamtrail` package ships an MCP server, `teamtrail mcp`, that your agent st
 
 ## Claude Code
 
-The quickest way:
+The quickest way is in the Lookout: setup's **Your agent** step has **Connect Claude Code**, which does what the command below does, on your machine, with the sandbox (below) as a checkbox. It then gives you one command that opens Claude Code with `/scout new` and your idea, such as `claude '/scout new Export as CSV'`.
+
+From a terminal in the repo:
 
 ```bash
 npx teamtrail connect claude
 ```
 
-This does four things:
+Either way, it does four things:
 
 - registers the server, pinned to the version you ran: `claude mcp add teamtrail -- npx -y teamtrail@<version> mcp`, so Claude Code never starts a newer one by surprise (run `connect` again from a newer version to update);
 - writes the `/scout` command to `.claude/commands/scout.md` in the repo;
