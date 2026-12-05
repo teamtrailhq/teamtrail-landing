@@ -38,13 +38,13 @@ If the repo already has trails or checks committed, **Settings → Project → A
 
 Text you've typed is never lost to a stray click or **Esc**: only **Close** leaves a dialog with something in it.
 
-**Create trail** puts the trail on the map and sends its sources. Then **Start the trail** opens Terminal in your repo with Claude Code on the trail (macOS, once Claude Code is connected): the window is yours to watch, and Ctrl+C stops it. Or paste the command shown in any terminal in the repo:
+**Create trail** puts the trail on the map and sends its sources. Then **Start the trail** runs Claude Code on the trail in the background and takes you to the map, where a banner shows what the agent last said, with **Stop**. It waits until the first two steps are green (checks approved, Claude Code connected) and links to whichever is missing; **Go to the trail** works either way. Claude Code runs in its auto permission mode, under your project's own settings and sandbox, and anything that would wait for a permission prompt is refused instead. It stops when you stop `teamtrail`. Or paste the command shown in any terminal in the repo:
 
 ```bash
 claude '/scout resume <trail-id>'
 ```
 
-Until an agent is on the trail, the map's banner says **Waiting for an agent**, with the same command and **Start the trail**.
+Until an agent is on the trail, the map's banner says **Waiting for an agent**, with the same command and **Start the trail**. Going back in setup keeps the trail you made, so it is never made twice.
 
 In Codex, type `/prompts:scout resume <trail-id>`. The agent reads the goal and every source, then asks you what it can't tell from them. Answer in the chat or in the Lookout's **Needs you** list. A chat answer guides the agent, but a call that is yours to make needs your answer in the Lookout or Slack, and a high-risk call needs it in the Lookout.
 
