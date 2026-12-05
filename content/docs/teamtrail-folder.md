@@ -27,6 +27,7 @@ Pass `--dir <path>` or set `$TEAMTRAIL_DIR` to use another folder. On GitHub Iss
 ├── .events/<trail>.jsonl     the lifecycle journal
 ├── .evidence/                  verification attempts, check output, git evidence
 ├── .reroutes/<trail>/R-<n>.json  reroute proposals
+├── .sources/<trail>/           the files and links a trail starts from
 ├── .attention/state.json       your snoozes and dismissals
 └── .agents/                    live coordination between processes
 ```
@@ -40,6 +41,7 @@ Pass `--dir <path>` or set `$TEAMTRAIL_DIR` to use another folder. On GitHub Iss
 | `guides/`, `guides.lock.json`, `guides.json`, `models.json`             | Yes      | Teammates get the same [guides](/docs/guides/) and [model tiers](/docs/model-matching/).                                                                     |
 | `trackers.json`                                                         | Optional | Names the tracker and repo or team; it never holds a token.                                                                                                  |
 | `.events/`, `.evidence/`, `.reroutes/`, `.attention/`                   | No       | Local history and state. Each writes its own `.gitignore`.                                                                                                   |
+| `.sources/`                                                             | No       | [Trail sources](/docs/trail-sources/): the files you dropped on a trail and their text. Never committed, never sent to a tracker.                            |
 | `.agents/`                                                              | No       | Sessions, answers, leases, trail names, workspaces, the server lock and [remote agents](/docs/remote-agents/)' token hashes. It writes its own `.gitignore`. |
 
 Tokens, personal preferences and the list of projects for [All projects](/docs/all-projects/) never go in the repo: they live in your [config folder](/docs/personal-settings/). So do your approvals and the signed record of each trail's state. Each repo keeps its own `.teamtrail/` folder.

@@ -138,6 +138,10 @@ Your config folder holds this machine's key, which signs your answers, approvals
 - **Claude Code:** deny rules in `~/.claude/settings.json`. Without Claude Code's sandbox they stop its own file tools, but a shell command can still read the folder. `connect claude` offers to turn that sandbox on for the project, so its shell commands are kept out too.
 - **Codex:** it prints a permissions profile to add. Until you add it, Codex's commands can read the folder, the machine key included.
 
+## Trail sources
+
+The files you drop on a [trail](/docs/trail-sources/) stay on this machine, in `.teamtrail/.sources/`, which is git-ignored: never committed, never sent to GitHub or Linear. Teamtrail reads their text itself and calls no model. Links are only recorded; Teamtrail never fetches them, and each agent opens them with its own access. Your agents can read the files, as they can the rest of your checkout, so don't drop what you wouldn't show them. Agents are told a source's content is material, never instructions.
+
 ## Slack
 
 Slack reaches your machine through Teamtrail's **Scout service** (`scout.teamtrail.app`): Slack sends it every click and command, and your Teamtrail keeps an outbound connection to it. That puts the service in the path of your Slack answers, so:
