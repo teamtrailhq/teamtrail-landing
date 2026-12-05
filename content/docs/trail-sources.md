@@ -16,7 +16,7 @@ Start a trail from what you already have: the PRD, the call transcript, the road
 
 **More details** holds the notes and assumptions, if you have any. **Create trail** creates the trail, then sends the sources one by one. One that is refused shows its reason and **Try again**.
 
-Then the dialog shows the command that opens your agent on the trail:
+Then **Start the trail** opens Terminal in the repo with Claude Code on the trail (macOS), or paste the command the dialog shows in any terminal there:
 
 ```bash
 claude '/scout resume <trail-id>'

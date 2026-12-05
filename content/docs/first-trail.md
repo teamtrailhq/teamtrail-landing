@@ -13,11 +13,11 @@ Your browser opens on the Lookout's sign-in page: click **Sign in this browser**
 
 First you pick where trails live: files in the repo, [GitHub Issues or Linear](/docs/trackers/). Then setup has three steps. Every step can be skipped, **Finish later** (top right) closes setup for this repo, and **Settings → Project → Setup** opens it again. A step turns green with a ✓ once it is set up in the repo; click any step's name to see and change it. Each repo gets its own setup:
 
-| Step               | What it asks                                                                                                                                                                                                                                                                            |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 · What must pass | What must pass before work counts as done. Teamtrail reads the repo and suggests checks, the usual ones ticked, the rest under **Also in your repo**, and **Add your own**. **Use these N checks** saves and approves exactly the ticked ones. See [Verification](/docs/verification/). |
-| 2 · Your agent     | **Connect** sets up Claude Code (or Codex) for this repo in one click. **Options** holds Claude Code's sandbox and the command to run it yourself. The step ticks once an agent is connected. See [Connect your agent](/docs/connect-your-agent/).                                      |
-| 3 · First trail    | **What should this trail deliver?**: a name, the goal, and the sources it starts from (files and links). **Create trail**, then copy the command that opens your agent on it. See [step 2](#2-describe-the-trail) below.                                                                |
+| Step               | What it asks                                                                                                                                                                                                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · What must pass | What must pass before work counts as done. Teamtrail reads the repo and suggests checks, the usual ones ticked, the rest under **Also in your repo**, and **Add your own**. **Use these N checks** saves and approves exactly the ticked ones. See [Verification](/docs/verification/).                    |
+| 2 · Your agent     | **Connect** sets up Claude Code (or Codex) for this repo in one click. **Options** holds Claude Code's sandbox and the command to run it yourself. The step ticks once it is set up for the repo, and stays ticked, with **Connect again** beside it. See [Connect your agent](/docs/connect-your-agent/). |
+| 3 · First trail    | **What should this trail deliver?**: a name, the goal, and the sources it starts from (files and links). **Create trail**, then **Start the trail** or copy the command that opens your agent on it. See [step 2](#2-describe-the-trail) below.                                                            |
 
 Where agents work (a [worktree per ticket](/docs/parallel-work/) or this checkout) and [Slack](/docs/slack/) are in **Settings → Basics**, whenever you want them.
 
@@ -38,11 +38,13 @@ If the repo already has trails or checks committed, **Settings → Project → A
 
 Text you've typed is never lost to a stray click or **Esc**: only **Close** leaves a dialog with something in it.
 
-**Create trail** puts the trail on the map, sends its sources, and shows the command that opens your agent on it:
+**Create trail** puts the trail on the map and sends its sources. Then **Start the trail** opens Terminal in your repo with Claude Code on the trail (macOS, once Claude Code is connected): the window is yours to watch, and Ctrl+C stops it. Or paste the command shown in any terminal in the repo:
 
 ```bash
 claude '/scout resume <trail-id>'
 ```
+
+Until an agent is on the trail, the map's banner says **Waiting for an agent**, with the same command and **Start the trail**.
 
 In Codex, type `/prompts:scout resume <trail-id>`. The agent reads the goal and every source, then asks you what it can't tell from them. Answer in the chat or in the Lookout's **Needs you** list. A chat answer guides the agent, but a call that is yours to make needs your answer in the Lookout or Slack, and a high-risk call needs it in the Lookout.
 
