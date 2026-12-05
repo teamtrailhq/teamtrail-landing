@@ -323,6 +323,18 @@ Readers skip kinds they don't know, so old and new journals both load.
 
 Changes that belong to the project rather than one trail have their own files. `.events/_remote-agents.jsonl` records each [remote agent](/docs/remote-agents/) token you create or revoke (`kind: "remote-agent"`, `action` `token-created` or `token-revoked`, `tokenId`, `name`), never the token or its hash. `.events/_sign-in.jsonl` records browsers [paired](/docs/sign-in/) with the Lookout, device codes made and sign-ins revoked, never a session or a code. `.events/_slack.jsonl` records Slack connected and disconnected, and people allowed or removed (`kind: "slack"`); older journals also hold the owner changes of versions with your own Slack app.
 
+## Trail sources: `.sources/<trail>/`
+
+Local only: the folder writes its own `.gitignore`, so it's never committed, and nothing in it goes to a tracker. Written by Teamtrail when you add or remove a [trail source](/docs/trail-sources/), not meant for hand edits. Per source:
+
+| File               |                                                                                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source-<n>.json`  | The record: `id`, `kind` (`pdf`, `docx`, `pptx`, `xlsx`, `text`, `image` or `link`), `name`, a link's `url`, a file's `size` in bytes, `chars` of text read, a `note` when little text could be read, `addedAt` and `by`. |
+| `source-<n>.<ext>` | The file as dropped. Its extension comes from what its bytes are (`pdf`, `docx`, `pptx`, `xlsx`); text and images keep their own.                                                                                         |
+| `source-<n>.text`  | The text Teamtrail read from the file, what `read_source` serves.                                                                                                                                                         |
+
+A link has only its record. Ids are never given again while the trail keeps its sources.
+
 ## Local coordination: `.agents/`
 
 Written by Teamtrail processes, not meant for hand edits: agent sessions, answers, ticket leases (with declared `touches` and the `workspace`), trail names, prepared workspaces (`workspaces/`), the latest integration scan (`integration.json`) and the server lock. It holds no approvals: those are in your [config folder](/docs/personal-settings/), and an old `guides-approved.json` here is never read as one.

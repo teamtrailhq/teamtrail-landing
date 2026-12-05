@@ -1,0 +1,76 @@
+<!-- Scene: a new trail made from its sources, read into a brief (src/scenes/sourcesScene.ts). The markup is the still frame. -->
+<figure class="scene scene--sources" data-scene="sources">
+  <div class="sk-stage" aria-hidden="true">
+    <div class="sk-canvas">
+      <div class="sk-panel src__form is-made">
+        <div class="sk-panel__bar">
+          <span class="sk-label src__title">Trail · Order export</span>
+        </div>
+        <div class="src__fields">
+          <div class="src__ask">What should this trail deliver?</div>
+          <div class="src__field" data-field="name">
+            <span class="sk-label">Name</span>
+            <span class="src__value"><span class="src__name">Order export</span><i class="sk-caret"></i></span>
+          </div>
+          <div class="src__field" data-field="goal">
+            <span class="sk-label">Goal</span>
+            <span class="src__value"
+              ><span class="src__goal">Admins export a month of orders as CSV.</span><i class="sk-caret"></i
+            ></span>
+          </div>
+        </div>
+        <div class="src__head"><span class="sk-label">Sources</span><span class="sk-key src__count">4</span></div>
+        <ol class="src__rows">
+          <li class="src__row is-on">
+            <span class="src__kind">PDF</span><span class="src__file">PRD – Order export.pdf</span
+            ><span class="src__size">1.2 MB</span>
+          </li>
+          <li class="src__row is-on">
+            <span class="src__kind">TXT</span><span class="src__file">Call with Northwind.txt</span
+            ><span class="src__size">48 KB</span>
+          </li>
+          <li class="src__row is-on">
+            <span class="src__kind">PPTX</span><span class="src__file">Q1 roadmap.pptx</span
+            ><span class="src__size">3.4 MB</span>
+          </li>
+          <li class="src__row is-on">
+            <span class="src__kind">LINK</span><span class="src__file">ENG-412 · Export orders as CSV</span
+            ><span class="src__size">linear.app</span>
+          </li>
+        </ol>
+        <div class="src__drop">Drop files or paste a link</div>
+        <div class="src__foot"><span class="sk-btn src__create">Create trail</span></div>
+      </div>
+      <div class="sk-worked src__status is-on">
+        <span class="sk-chev"></span
+        ><span class="src__status-text">claude-02 · read 3 files and 1 link · wrote the brief</span>
+      </div>
+      <div class="sk-panel src__brief is-on is-urgent">
+        <div class="sk-panel__bar">
+          <span class="sk-label">Brief · 3 tickets</span>
+          <span class="sk-chip sk-chip--urgent src__needs"><span class="sk-dot"></span>needs you</span>
+        </div>
+        <ol class="src__tickets">
+          <li class="src__t is-on">
+            <span class="sk-key">#2</span><span class="sk-chip">Research</span
+            ><span class="src__t-title">Which order fields do admins export?</span>
+          </li>
+          <li class="src__t is-on">
+            <span class="sk-key">#3</span><span class="sk-chip">Task</span
+            ><span class="src__t-title">Stream orders to CSV in pages</span>
+          </li>
+          <li class="src__t is-on">
+            <span class="sk-key">#4</span><span class="sk-chip">Junction</span
+            ><span class="src__t-title">Include refunded orders?</span>
+          </li>
+        </ol>
+        <div class="src__foot"><span class="sk-btn src__approve">Approve the plan</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="sk-sr">
+    A new trail: its name and goal are typed, a PRD, a call transcript and roadmap slides are dropped in and a Linear
+    issue is pasted as a link. After Create trail, the agent reads the three files and the link and writes a brief with
+    its first tickets, which waits for you to approve the plan.
+  </figcaption>
+</figure>

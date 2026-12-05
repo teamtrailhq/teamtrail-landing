@@ -11,7 +11,7 @@ The `teamtrail` package ships an MCP server, `teamtrail mcp`, that your agent st
 
 ## Claude Code
 
-The quickest way is in the Lookout: setup's **Your agent** step has **Connect Claude Code**, which does what the command below does, on your machine, with the sandbox (below) as a checkbox. It then gives you one command that opens Claude Code with `/scout new` and your idea, such as `claude '/scout new Export as CSV'`.
+The quickest way is in the Lookout: setup's **Your agent** step (also in **Settings → Basics → Your agent**) has **Connect**, which does what the command below does, on your machine. **Options** holds the sandbox (below) and the command to run yourself. Setup's next step, **First trail**, then gives you the command that opens Claude Code on the trail you made, such as `claude '/scout resume order-export'`.
 
 From a terminal in the repo:
 
