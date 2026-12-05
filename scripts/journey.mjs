@@ -13,6 +13,7 @@ import { chromium } from 'playwright-core';
 import { AGAIN, CHECK_IN, FRAME, RESUME, SETUP, START } from './journey/scenes.mjs';
 import { installStage } from './journey/stage.mjs';
 import { GUARDED, TRAIL, setUpVerifiedTrail } from './journey/verifiedTrail.mjs';
+import { newTrailWithSources, writeSources } from './journey/newTrail.mjs';
 import { realProject } from './lib/realProject.mjs';
 import { passFirstRun } from './lib/passFirstRun.mjs';
 
@@ -23,6 +24,8 @@ const media = join(root, night ? 'public/media/night' : 'public/media');
 mkdirSync(media, { recursive: true });
 const colorScheme = night ? 'dark' : 'light';
 const framesDir = join(root, 'capture-frames');
+// The files dropped on the new trail: written next to the frames, removed with them.
+const sourcesDir = join(framesDir, 'sources');
 const size = { width: 1680, height: 945 };
 // Three agents, so the map has work in flight while one of them waits on you.
 const project = await realProject({ agents: 3 });
@@ -181,6 +184,7 @@ await stage('term', 'fieldnote-app — zsh', []);
 
 rmSync(framesDir, { recursive: true, force: true });
 mkdirSync(framesDir, { recursive: true });
+writeSources(sourcesDir);
 // Pausing the recording takes the paused time out of the video: frames after it are dated back by it.
 let pausedFor = 0;
 let pausedAt = 0;
@@ -215,18 +219,23 @@ await term(
   'Setup once',
   'One command connects Claude Code or Codex. Another starts the Lookout.',
 );
+// New trail, in the real Lookout: what done looks like, and the specs, call notes and links already at hand.
+await stage('hide');
+const trail = await newTrailWithSources({ page, wait, caption, dir: sourcesDir });
 await term(
   'fieldnote-app — claude',
-  FRAME,
-  'New project · frame the trail',
-  'Type your idea in Claude Code. Scout asks a few questions to frame the trail.',
+  FRAME(trail),
+  'Your agent reads it all',
+  'Scout reads the goal and every source, asks what they leave open, and writes the brief.',
 );
-
 // Hands-off, the home everyone starts on: only what needs you, most urgent first, while agents keep going. The
 // recording pauses while the side question is answered off camera, so the open row is the call that blocks the
 // trail, and for the poster, which is this frame without the caption over it.
 await pause();
 await stage('hide');
+// Back to the seed's trail, mid-flight.
+await switchTrail('Offline-first');
+await page.locator('.hands-off-home').waitFor({ timeout: 15000 });
 // The away threshold is seconds long here: keep the trail lead "present" while the tab is visible. Hiding the
 // tab still counts as away, which is what "Since you were away" counts from later.
 await page.evaluate(() => setInterval(() => window.dispatchEvent(new Event('pointermove')), 1500));
@@ -345,11 +354,16 @@ await page.locator('.reroute-dialog button', { hasText: 'Close' }).click();
 
 await term(
   'fieldnote-app — claude',
-  RESUME,
+  RESUME(trail),
   'Existing project · resume',
   'Resume, and work picks up where it left off.',
 );
-await term('fieldnote-app — claude', CHECK_IN, 'From Claude Code', 'Or check in with /scout status and /scout inbox.');
+await term(
+  'fieldnote-app — claude',
+  CHECK_IN(trail),
+  'From Claude Code',
+  'Or check in with /scout status and /scout inbox.',
+);
 await stage('hide');
 // Every repo: All projects, with this repo and billing-service (lib/realProject.mjs) in one Needs you list.
 await caption('Every repo', 'More than one repo? One list of what needs you across all of them.');
