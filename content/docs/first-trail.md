@@ -11,19 +11,42 @@ teamtrail
 
 Your browser opens on the Lookout's sign-in page: click **Sign in this browser**. If it opens signed out instead, use the one-time **Sign in** link printed in the terminal. See [Sign in to the Lookout](/docs/sign-in/).
 
-Then setup asks one thing at a time. Every step has **Next** whatever you chose, and a step turns green with a ✓ once it is set up in the repo. Click any step's name to see and change what you chose. **Finish later** closes setup for this repo, and **Settings → Project → Setup** opens it again. Each repo gets its own setup:
+First you pick where trails live: files in the repo, [GitHub Issues or Linear](/docs/trackers/). Then setup has three steps. Every step can be skipped, **Finish later** (top right) closes setup for this repo, and **Settings → Project → Setup** opens it again. A step turns green with a ✓ once it is set up in the repo; click any step's name to see and change it. Each repo gets its own setup:
 
-| Step       | What it asks                                                                                                                                                                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tracker    | Where trails live: files in the repo, [GitHub Issues or Linear](/docs/trackers/).                                                                                                                                                                                                                 |
-| Checks     | What done must pass. Teamtrail reads the repo and suggests checks, added and approved in one click. Checks committed but not approved here open **Settings → Approvals**; setup comes back when you close Settings. See [Verification](/docs/verification/).                                      |
-| Branches   | A worktree and branch per ticket, or this checkout. Start from your main branch, pulled, with nothing uncommitted. See [Parallel work](/docs/parallel-work/).                                                                                                                                     |
-| Your agent | **Connect Claude Code** (or Codex) sets it up for this repo in one click, with Claude Code's sandbox as a checkbox. Then type your first idea, copy the one command that opens your agent with it, and the step ticks once the agent starts. See [Connect your agent](/docs/connect-your-agent/). |
-| Slack      | Optional: add Scout, so questions and approvals reach you in Slack. See [Slack](/docs/slack/).                                                                                                                                                                                                    |
+| Step               | What it asks                                                                                                                                                                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · What must pass | What must pass before work counts as done. Teamtrail reads the repo and suggests checks, the usual ones ticked, the rest under **Also in your repo**, and **Add your own**. **Use these N checks** saves and approves exactly the ticked ones. See [Verification](/docs/verification/). |
+| 2 · Your agent     | **Connect** sets up Claude Code (or Codex) for this repo in one click. **Options** holds Claude Code's sandbox and the command to run it yourself. The step ticks once an agent is connected. See [Connect your agent](/docs/connect-your-agent/).                                      |
+| 3 · First trail    | **What should this trail deliver?**: a name, the goal, and the sources it starts from (files and links). **Create trail**, then copy the command that opens your agent on it. See [step 2](#2-describe-the-trail) below.                                                                |
+
+Where agents work (a [worktree per ticket](/docs/parallel-work/) or this checkout) and [Slack](/docs/slack/) are in **Settings → Basics**, whenever you want them.
 
 If the repo already has trails or checks committed, **Settings → Project → Approvals** asks you to adopt them on this machine first: see [Approvals and security](/docs/security/#the-first-run).
 
 ## 2. Describe the trail
+
+**New trail** (in the trail menu under the title, and setup's third step) is the form **What should this trail deliver?**, an editor sized for documents, full screen on a phone:
+
+| Field        | What goes in it                                                                                                                                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name         | The trail's name.                                                                                                                                                                                     |
+| Goal         | What is true when the trail is done, in markdown: the trail's destination. Its first sentence is the one-line summary in the header; Plan → Destination shows it whole. Up to 10,000 characters.      |
+| Sources      | What you already have: drop PDFs, Word files, slides, spreadsheets, call transcripts and text files, or paste Linear, GitHub, Notion or Google Docs links. See [Trail sources](/docs/trail-sources/). |
+| More details | **Notes** (optional: a spec, a design doc, in markdown, up to 50,000 characters) and **Assumptions** (one per line, each a sentence the plan relies on; up to 100, of up to 500 characters each).     |
+
+**Write** and **Preview** switch the goal and the notes between the text and how it renders. **Load from file** (or drop a file on the field) puts a `.md`, `.markdown` or `.txt` file in the field, to edit before you create; when the field already has text, choose **Replace** or **Append**. That file is read in your browser and goes nowhere until you create the trail. A file or an append that would pass the field's limit is refused, with the reason. On GitHub Issues, a trail whose issue body would pass GitHub's 65,536 characters is refused before anything is sent.
+
+Text you've typed is never lost to a stray click or **Esc**: only **Close** leaves a dialog with something in it.
+
+**Create trail** puts the trail on the map, sends its sources, and shows the command that opens your agent on it:
+
+```bash
+claude '/scout resume <trail-id>'
+```
+
+In Codex, type `/prompts:scout resume <trail-id>`. The agent reads the goal and every source, then asks you what it can't tell from them. Answer in the chat or in the Lookout's **Needs you** list. A chat answer guides the agent, but a call that is yours to make needs your answer in the Lookout or Slack, and a high-risk call needs it in the Lookout.
+
+### Or start in the chat
 
 In Claude Code (Codex: `/prompts:scout new …`):
 
@@ -31,22 +54,7 @@ In Claude Code (Codex: `/prompts:scout new …`):
 /scout new "Let field researchers edit notes offline for a week"
 ```
 
-The agent first checks the work is trail-sized: a bug fix or a single endpoint doesn't need a trail. Then it asks 3–4 framing questions (who it's for, what done looks like, what's out of scope, what's already decided). Answer in the chat or in the Lookout's **Needs you** list. A chat answer guides the agent, but a call that is yours to make needs your answer in the Lookout or Slack, and a high-risk call needs it in the Lookout.
-
-### Or write it in the Lookout
-
-**New trail**, in the trail menu under the title, is an editor sized for documents (full screen on a phone):
-
-| Field       | What goes in it                                                                                                                                                         |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title       | The trail's name.                                                                                                                                                       |
-| Destination | What is true when the trail is done, in markdown. Its first sentence is the one-line summary in the header; Plan → Destination shows it whole. Up to 10,000 characters. |
-| Assumptions | One per line, each a sentence the plan relies on; the dialog says how many it will create. Up to 100, of up to 500 characters each.                                     |
-| Notes       | Optional: a spec, a design doc, links, in markdown. Up to 50,000 characters.                                                                                            |
-
-**Write** and **Preview** switch each field between the text and how it renders. **Load from file** (or drop a file on the field) puts a `.md`, `.markdown` or `.txt` file in the destination or the notes, to edit before you create; when the field already has text, choose **Replace** or **Append**. The file is read in your browser and goes nowhere until you create the trail. A file or an append that would pass the field's limit is refused, with the reason. On GitHub Issues, a trail whose issue body would pass GitHub's 65,536 characters is refused before anything is sent.
-
-Text you've typed is never lost to a stray click or **Esc**: only **Close** leaves a dialog with something in it. **Create trail** puts the trail on the map; an agent picks it up with `/scout resume`. Or copy the `/scout new "…"` command at the bottom into Claude Code or Codex, and Scout frames the trail with you there.
+The agent first checks the work is trail-sized: a bug fix or a single endpoint doesn't need a trail. Then it asks 3–4 framing questions (who it's for, what done looks like, what's out of scope, what's already decided) and creates the trail. Add sources later in **Plan → Sources**.
 
 ## 3. Review the discovery brief
 

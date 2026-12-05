@@ -1,5 +1,4 @@
 import { $$ } from '../dom';
-import { chartScene } from './chartScene';
 import { cloudAwayScene } from './cloudAwayScene';
 import { cloudHeroScene } from './cloudHeroScene';
 import { criteriaScene } from './criteriaScene';
@@ -20,12 +19,13 @@ import { initShowcase } from './showcase';
 import { slackAnswerScene } from './slackAnswerScene';
 import { slackMentionScene } from './slackMentionScene';
 import { slackRiskScene } from './slackRiskScene';
+import { sourcesScene } from './sourcesScene';
 import { takeTurns } from './turns';
 import { worktreesScene } from './worktreesScene';
 
 const SCENES: Record<string, Scene> = {
   needs: needsScene,
-  chart: chartScene,
+  sources: sourcesScene,
   parallel: parallelScene,
   proof: proofScene,
   'slack-answer': slackAnswerScene,

@@ -158,7 +158,7 @@
 }
 .sk-num,
 .par__worked,
-.chart__status-text,
+.src__status-text,
 .proof__state-text {
   display: inline-block;
   transition:
@@ -746,131 +746,184 @@
   background: var(--urgent);
 }
 
-/* Chart the trail. */
-.chart__prompt {
-  top: 22px;
-  left: 20px;
-  width: 300px;
-}
-.chart__status {
-  margin-top: 7px;
-  padding-top: 7px;
-  border-top: 1px solid var(--line);
+/* A trail from its sources: the form, the sources dropped in, then the brief. */
+.src__form {
+  top: 18px;
+  left: 14px;
+  width: 312px;
   transition:
-    opacity 0.4s,
-    transform 0.4s var(--ease);
+    opacity 0.25s,
+    transform 0.25s var(--ease);
 }
-.chart__wire {
-  position: absolute;
-  background: var(--fill);
-  transition: transform 0.35s var(--ease);
-}
-.chart__wire.w1,
-.chart__wire.w8 {
-  left: 170px;
-  width: 1px;
-}
-.chart__wire.w3,
-.chart__wire.w5 {
-  left: 87px;
-  width: 1px;
-}
-.chart__wire.w4,
-.chart__wire.w6 {
-  left: 253px;
-  width: 1px;
-}
-.chart__wire.w2,
-.chart__wire.w7 {
-  left: 87px;
-  width: 167px;
-  height: 1px;
-}
-.chart__wire.w1 {
-  top: 192px;
-  height: 14px;
-}
-.chart__wire.w2 {
-  top: 206px;
-}
-.chart__wire.w3,
-.chart__wire.w4 {
-  top: 206px;
-  height: 12px;
-}
-.chart__wire.w5,
-.chart__wire.w6 {
-  top: 294px;
-  height: 12px;
-}
-.chart__wire.w7 {
-  top: 306px;
-}
-.chart__wire.w8 {
-  top: 306px;
-  height: 12px;
-}
-.chart__t1 {
-  top: 132px;
-  left: 50px;
-  width: 240px;
-}
-.chart__t2,
-.chart__t3 {
-  top: 218px;
-  width: 150px;
-  height: 76px;
-}
-.chart__t2 {
-  left: 12px;
-}
-.chart__t3 {
-  left: 178px;
-}
-.chart__t4 {
-  top: 318px;
-  left: 25px;
-  width: 290px;
-}
-.chart__needs {
-  margin-left: auto;
-}
-.chart__t4.is-urgent {
-  border-color: rgba(var(--urgent-rgb), 0.6);
-}
-.chart__t4:not(.is-urgent) .chart__needs {
+.src__form.is-folding {
   opacity: 0;
-  transform: scale(0.9);
+  transform: translateY(-6px);
 }
-.chart__needs {
+.src__fields {
+  display: grid;
+  gap: 8px;
+  padding: 11px 12px 4px;
+}
+.src__ask {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+}
+.src__field {
+  display: grid;
+  gap: 3px;
+}
+.src__value {
+  display: block;
+  min-height: 27px;
+  padding: 5px 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  font-size: 12.5px;
+  color: var(--text-hi);
+  white-space: nowrap;
+}
+.src__field.is-typing .src__value {
+  border-color: rgba(var(--fill-rgb), 0.7);
+}
+.src__field.is-typing .sk-caret {
+  display: inline-block;
+}
+.src__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 5px;
+}
+.src__count {
+  font-size: 10.5px;
+}
+.src__rows,
+.src__tickets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.src__rows {
+  padding: 0 12px;
+}
+.src__row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  height: 24px;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
   transition:
     opacity 0.35s,
     transform 0.35s var(--ease);
 }
-.sk-live .chart__t:not(.is-on) {
+.src__kind {
+  justify-self: start;
+  padding: 2px 4px;
+  border: 1px solid var(--line-2);
+  font: 400 9.5px/1 var(--code);
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+.src__file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-hi);
+}
+.src__size {
+  font: 400 10.5px/1 var(--code);
+  color: var(--faint);
+}
+.src__drop {
+  margin: 6px 12px 0;
+  padding: 6px 0;
+  border: 1px dashed var(--line-2);
+  font: 400 10.5px/1.3 var(--code);
+  color: var(--faint);
+  text-align: center;
+}
+.src__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 9px 12px 10px;
+}
+.src__create,
+.src__approve {
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.src__form.is-pressed .src__create {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+/* Made: the form folds into the trail and its sources. */
+.src__form.is-made :is(.src__fields, .src__drop, .src__foot) {
+  display: none;
+}
+.src__form.is-made .src__rows {
+  padding-bottom: 4px;
+}
+.src__status {
+  position: absolute;
+  top: 196px;
+  left: 16px;
+  right: 10px;
+  transition:
+    opacity 0.4s,
+    transform 0.4s var(--ease);
+}
+.src__brief {
+  top: 224px;
+  left: 14px;
+  width: 312px;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease),
+    border-color 0.3s;
+}
+.src__brief.is-urgent {
+  border-color: rgba(var(--urgent-rgb), 0.6);
+}
+.src__needs {
+  transition:
+    opacity 0.35s,
+    transform 0.35s var(--ease);
+}
+.src__brief:not(.is-urgent) .src__needs {
   opacity: 0;
-  transform: translateY(8px) scale(0.98);
+  transform: scale(0.9);
 }
-.sk-live .chart__status:not(.is-on) {
+.src__t {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  transition:
+    opacity 0.35s,
+    transform 0.35s var(--ease);
+}
+.src__t-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--text-hi);
+}
+.sk-live .src__row:not(.is-on) {
+  display: none;
+}
+.sk-live .src__row.is-on {
+  animation: sk-rise 0.35s var(--ease) both;
+}
+.sk-live :is(.src__status, .src__brief, .src__t):not(.is-on) {
   opacity: 0;
-  transform: translateY(4px);
-}
-.sk-live .chart__wire:not(.is-on) {
-  transform: scaleY(0);
-  transform-origin: top;
-}
-.sk-live .chart__wire.w2:not(.is-on),
-.sk-live .chart__wire.w7:not(.is-on) {
-  transform: scaleX(0);
-  transform-origin: center;
-}
-.chart__wire.w1,
-.chart__wire.w3,
-.chart__wire.w4,
-.chart__wire.w5,
-.chart__wire.w6,
-.chart__wire.w8 {
-  transform-origin: top;
+  transform: translateY(8px);
 }
 
 /* Agents in parallel. */

@@ -33,6 +33,10 @@
           "title": "Trails and tickets"
         },
         {
+          "slug": "trail-sources",
+          "title": "Trail sources"
+        },
+        {
           "slug": "the-lookout",
           "title": "The Lookout"
         },

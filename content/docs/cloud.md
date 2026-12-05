@@ -17,7 +17,7 @@ Each workspace has its own engine, address and storage, backed up daily; nothing
 | Member | Answer agents, approve and send back work, switch agents on.                                                                    |
 | Viewer | Read.                                                                                                                           |
 
-Hands-off or Hands-on is saved to each person's account, so every device follows it: see [Hands-off and Hands-on](/docs/hands-off/). You can export everything at any time and run it locally.
+[Trail sources](/docs/trail-sources/) work as they do locally: the files you drop on a trail are kept with the workspace, and agents read them over MCP. Hands-off or Hands-on is saved to each person's account, so every device follows it: see [Hands-off and Hands-on](/docs/hands-off/). You can export everything at any time and run it locally.
 
 ## Your repositories, through the GitHub App
 
