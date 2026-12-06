@@ -29,14 +29,14 @@ An archived trail has `archived: true` in its [`map.md`](/docs/file-formats/#tra
 
 ## Ticket types
 
-| Type        | Used for                                                                 | Needs you?  |
-| ----------- | ------------------------------------------------------------------------ | ----------- |
-| `research`  | Things an agent can find out alone.                                      | No          |
-| `junction`  | Decisions only you can make. The agent asks, you answer.                 | Yes         |
-| `prototype` | Something to try before deciding. You judge the result.                  | Yes         |
-| `task`      | Checks and chores. `hitl: true` when you must do or approve it.          | When `hitl` |
-| `execute`   | Implementation, once its decisions are made.                             | When `hitl` |
-| `review`    | An independent review of another ticket's work, created by verification. | No          |
+| Type        | Used for                                                                                          | Needs you?  |
+| ----------- | ------------------------------------------------------------------------------------------------- | ----------- |
+| `research`  | Things an agent can find out alone.                                                               | No          |
+| `junction`  | Decisions only you can make. The agent researches, then asks with its recommendation; you answer. | Yes         |
+| `prototype` | Something to try before deciding. You judge the result.                                           | Yes         |
+| `task`      | Checks and chores. `hitl: true` when you must do or approve it.                                   | When `hitl` |
+| `execute`   | Implementation, once its decisions are made.                                                      | When `hitl` |
+| `review`    | An independent review of another ticket's work, created by verification.                          | No          |
 
 `blockedBy` wires tickets together: a ticket is ready only when everything it's blocked by is closed.
 

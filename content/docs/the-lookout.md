@@ -127,6 +127,8 @@ Each section says where it's saved (committed to the repo, only on this machine,
 | All trails           | For every trail of the project: the tracker.                                                                        |
 | Only you             | For you alone: agents and other people never see it.                                                                |
 
+When you change something that reaches work already under way (checks, gates, diff rules, the trail's level, worktrees, guides), the section names the tickets agents are on now, each one a link, and what the change means for them: counted when they finish, kept as they started, or told to their agent. Gates, scope, the level, worktrees and guides by type offer **Undo** there.
+
 Each group and section can be linked to directly: `?settings=<group or section>`, for example `?settings=basics`, `?settings=tracker` or `?settings=guides`.
 
 ## From another device
