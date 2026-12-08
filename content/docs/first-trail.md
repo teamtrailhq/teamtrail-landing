@@ -67,7 +67,7 @@ The agent first checks the work is trail-sized: a bug fix or a single endpoint d
 - conventions, data model and API impact, risks;
 - the assumptions it relies on, and open questions.
 
-When the brief is in, **Needs you** on the [Hands-off](/docs/hands-off/) home shows **Approve the plan**: open it to read the brief and every charted ticket's acceptance criteria on one page, then approve them all in one step. Agents start once you do. To look at the brief on its own, **Review it first** (or, in Hands-on, the banner on the map) opens it, to **Accept** it or **Request changes** with a note. On accept, the brief's assumptions are added to the trail. See [Discovery and knowledge](/docs/discovery-and-knowledge/).
+When the brief is in, **Needs you** on the [Hands-off](/docs/hands-off/) home shows **Approve the plan**: open it to read the brief and every charted ticket's acceptance criteria on one page, then approve them all in one step. Agents start once you do. If the trail still has open decisions, answer them first: an answer may change the plan, and the banner on the map says so too. To look at the brief on its own, **Review it first** (or, in Hands-on, the banner on the map) opens it, to **Accept** it or **Request changes** with a note. On accept, the brief's assumptions are added to the trail. See [Discovery and knowledge](/docs/discovery-and-knowledge/).
 
 Criteria an agent charted with a ticket are yours to confirm before any agent starts that ticket: Approve the plan does that for the whole trail. See [Done means verified](/docs/verification/#done-means-verified).
 

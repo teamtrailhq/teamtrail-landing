@@ -63,9 +63,9 @@ Serves the same MCP tools over streamable HTTP, for agents on other machines or 
 
 ## teamtrail connect claude | codex
 
-Registers the MCP server with Claude Code or Codex and installs the [`/scout` command](/docs/scout-commands/). It registers this exact version (`npx -y teamtrail@<version> mcp`), so agents never start a newer one by surprise; run `connect` again from a newer version to update. For Claude Code it also adds a `SessionStart` hook, so usage comes from the session transcript. Takes `--dir <path>` and `--no-register`.
+Registers the MCP server with Claude Code or Codex and installs the [`/scout` command](/docs/scout-commands/). It registers this exact version (`npx -y teamtrail@<version> mcp`), so agents never start a newer one by surprise; run `connect` again from a newer version to update. For Claude Code it also adds a `SessionStart` hook, so usage comes from the session transcript. Takes `--dir <path>` and `--no-register`. Its summary wraps to the terminal's width, up to 100 columns, with each note under its row.
 
-It also keeps the agent out of Teamtrail's config folder: deny rules in Claude Code's user settings, or, for Codex, a permissions profile it prints for you to add. `--no-protect-config` skips that. See [Keep agents out of the config folder](/docs/connect-your-agent/#keep-agents-out-of-the-config-folder).
+It also keeps the agent out of Teamtrail's config folder: deny rules in Claude Code's user settings, or, for Codex, a permissions profile it prints for you to add. `--no-protect-config` skips that. A settings file that isn't plain JSON is left as it is: `connect` names the line to fix and prints the rules to add by hand. See [Keep agents out of the config folder](/docs/connect-your-agent/#keep-agents-out-of-the-config-folder).
 
 `connect claude` also offers to turn on Claude Code's sandbox in the project's `.claude/settings.local.json`, so the agent's shell commands are kept out of the config folder too, not only its own file tools. In a terminal it asks, yes by default; without a terminal, nothing changes.
 
