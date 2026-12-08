@@ -63,6 +63,8 @@ When an agent finishes a trail's research, its [discovery brief](/docs/discovery
 
 **Approve the plan** accepts the brief and confirms every ticket's criteria in one step. Each is bound to exactly what the page showed: if an agent rewrites the brief or a ticket's criteria while you read, the button waits for **Review again**, and Teamtrail checks every part before it approves any of them. Agents start once you approve, and you won't be asked about those criteria again. **Review it first** opens the brief on its own, to accept it the usual way.
 
+While the trail's decisions are still open, answer them first: an answer may change the plan. **Approve the plan** then names what's still open, with **Answer first** or **Approve anyway**, and the item ranks lower until they're settled. A brief with no criteria to approve reads "Answer 2 open decisions, then approve the plan" instead of **Review the discovery brief**. See [A brief and its plan](/docs/waiting-on-you/#a-brief-and-its-plan).
+
 Each approval is recorded on your machine, as accepting a brief and confirming criteria always are: see [Approvals and security](/docs/security/).
 
 ## Hands-on
