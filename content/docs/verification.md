@@ -214,6 +214,17 @@ The proof and the Lookout name both: "Reviewed by claude-03 on claude-opus-5-5 �
 
 A ticket's guide can add checks from `verification.json` to the ones its completion runs, never remove one or change the level.
 
+### Code review by the reviewer
+
+Claude Code has a `code-review` skill and Codex has `codex review`. Switch on **Settings → Verification → Code review by the reviewing agent** (`"codeReview": true` in [`verification.json`](/docs/verification-json/)) and an agent that claims a review is told to run its own on the ticket's commits before its verdict. It's off until you switch it on.
+
+- **On top of your guides.** The reviewer guide, yours or the built-in one, still applies, checklist included. With no reviewer guide, the code review still runs.
+- **The agent runs it**, on its own plan; Teamtrail never does. Any other MCP agent uses its own tool's code review, or reads the change file by file.
+- **It never holds work up.** An agent that can't run it, or skips it for a docs change, says why and the review goes on. Only an unmet criterion or a bug the reviewer confirmed in the code should fail the ticket.
+- **On the record.** The review and the proof say whether it ran and with what, as the reviewer's word: Teamtrail doesn't verify it.
+
+It needs a review step, so it does nothing at `checks`. Set the trail's or the ticket's level to `checks+review` or `checks+review+human`.
+
 ## Evidence from git and pull requests
 
 - **Git:** what changed since the claim. A completion with no changes is flagged, unless the ticket type is allowed none (`noChanges`) or the agent gives a `noCodeReason`.
